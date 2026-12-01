@@ -115,6 +115,14 @@ export class Entitlements extends APIResource {
   }
 }
 
+export interface CreateEntitlementsRequest {
+  account_ids: Array<number>;
+
+  agreement_id: string;
+
+  entitlement_codes: Array<OmniAIAPI.EntitlementCode>;
+}
+
 export interface DeleteEntitlementResponse {
   entitlement_id: string;
 
@@ -176,6 +184,12 @@ export interface EntitlementStatusResource {
 
 export type EntitlementStatusResourceList = Array<EntitlementStatusResource>;
 
+export interface OptOutEntitlementsRequest {
+  account_ids: Array<number>;
+
+  entitlement_codes: Array<OmniAIAPI.EntitlementCode>;
+}
+
 export interface EntitlementCreateEntitlementsResponse extends Shared.BaseResponse {
   data: EntitlementResourceList;
 }
@@ -224,6 +238,7 @@ export interface EntitlementOptOutEntitlementsParams {
 
 export declare namespace Entitlements {
   export {
+    type CreateEntitlementsRequest as CreateEntitlementsRequest,
     type DeleteEntitlementResponse as DeleteEntitlementResponse,
     type EntitlementAgreementResource as EntitlementAgreementResource,
     type EntitlementAgreementResourceList as EntitlementAgreementResourceList,
@@ -231,6 +246,7 @@ export declare namespace Entitlements {
     type EntitlementResourceList as EntitlementResourceList,
     type EntitlementStatusResource as EntitlementStatusResource,
     type EntitlementStatusResourceList as EntitlementStatusResourceList,
+    type OptOutEntitlementsRequest as OptOutEntitlementsRequest,
     type EntitlementCreateEntitlementsResponse as EntitlementCreateEntitlementsResponse,
     type EntitlementDeleteEntitlementResponse as EntitlementDeleteEntitlementResponse,
     type EntitlementGetEntitlementAgreementsResponse as EntitlementGetEntitlementAgreementsResponse,

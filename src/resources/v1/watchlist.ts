@@ -132,6 +132,26 @@ export interface AddWatchlistItemData {
 }
 
 /**
+ * Request to add an instrument to a watchlist
+ */
+export interface AddWatchlistItemRequest {
+  /**
+   * Instrument ID (UUID) or symbol (equity ticker or OSI option symbol).
+   */
+  instrument_id: OrdersAPI.InstrumentIDOrSymbol;
+}
+
+/**
+ * Create watchlist request payload.
+ */
+export interface CreateWatchlistRequest {
+  /**
+   * The desired watchlist name.
+   */
+  name: string;
+}
+
+/**
  * Detailed watchlist with all items
  */
 export interface WatchlistDetail {
@@ -277,6 +297,8 @@ export interface WatchlistGetWatchlistsParams {
 export declare namespace Watchlist {
   export {
     type AddWatchlistItemData as AddWatchlistItemData,
+    type AddWatchlistItemRequest as AddWatchlistItemRequest,
+    type CreateWatchlistRequest as CreateWatchlistRequest,
     type WatchlistDetail as WatchlistDetail,
     type WatchlistEntry as WatchlistEntry,
     type WatchlistEntryList as WatchlistEntryList,

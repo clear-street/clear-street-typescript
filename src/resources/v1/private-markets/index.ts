@@ -2,12 +2,15 @@
 
 export {
   Iois,
+  type CreateIoiRequest,
   type IoiCompanyResource,
   type IoiListingResource,
   type IoiListingResourceList,
   type IoiOfferingResource,
   type IoiResource,
+  type NdaAcceptanceRequest,
   type NdaAcceptanceResource,
+  type UpdateIoiRequest,
   type IoisCreateIoiResponse,
   type IoisGetIoisResponse,
   type IoisUpdateIoiResponse,

@@ -4,6 +4,7 @@ import { APIResource } from '../../../core/resource';
 import * as Shared from '../../shared';
 import * as IoisAPI from './iois';
 import {
+  CreateIoiRequest,
   IoiCompanyResource,
   IoiListingResource,
   IoiListingResourceList,
@@ -17,7 +18,9 @@ import {
   IoisGetIoisResponse,
   IoisUpdateIoiParams,
   IoisUpdateIoiResponse,
+  NdaAcceptanceRequest,
   NdaAcceptanceResource,
+  UpdateIoiRequest,
 } from './iois';
 import * as OfferingsAPI from './offerings';
 import {
@@ -805,12 +808,15 @@ export declare namespace PrivateMarkets {
 
   export {
     Iois as Iois,
+    type CreateIoiRequest as CreateIoiRequest,
     type IoiCompanyResource as IoiCompanyResource,
     type IoiListingResource as IoiListingResource,
     type IoiListingResourceList as IoiListingResourceList,
     type IoiOfferingResource as IoiOfferingResource,
     type IoiResource as IoiResource,
+    type NdaAcceptanceRequest as NdaAcceptanceRequest,
     type NdaAcceptanceResource as NdaAcceptanceResource,
+    type UpdateIoiRequest as UpdateIoiRequest,
     type IoisCreateIoiResponse as IoisCreateIoiResponse,
     type IoisGetIoisResponse as IoisGetIoisResponse,
     type IoisUpdateIoiResponse as IoisUpdateIoiResponse,

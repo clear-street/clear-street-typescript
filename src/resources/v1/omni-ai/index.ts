@@ -2,6 +2,7 @@
 
 export {
   Entitlements,
+  type CreateEntitlementsRequest,
   type DeleteEntitlementResponse,
   type EntitlementAgreementResource,
   type EntitlementAgreementResourceList,
@@ -9,6 +10,7 @@ export {
   type EntitlementResourceList,
   type EntitlementStatusResource,
   type EntitlementStatusResourceList,
+  type OptOutEntitlementsRequest,
   type EntitlementCreateEntitlementsResponse,
   type EntitlementDeleteEntitlementResponse,
   type EntitlementGetEntitlementAgreementsResponse,
@@ -22,6 +24,7 @@ export {
 } from './entitlements';
 export {
   Messages,
+  type CreateFeedbackRequest,
   type CreateFeedbackResponse,
   type MessageGetMessageByIDResponse,
   type MessageSubmitFeedbackResponse,
@@ -31,6 +34,7 @@ export {
 export {
   OmniAI,
   type ActionButton,
+  type Capability,
   type ChartPayload,
   type ChartPoint,
   type ChartSeries,
@@ -77,8 +81,13 @@ export {
 export {
   Threads,
   type ContextItem,
+  type ConversationMode,
+  type CreateMessageRequest,
   type CreateMessageResponse,
+  type CreateThreadRequest,
   type CreateThreadResponse,
+  type DeepInsightsTarget,
+  type DeepInsightsTargetType,
   type Message,
   type MessageContent,
   type MessageContentPart,

@@ -92,6 +92,20 @@ export class Iois extends APIResource {
 }
 
 /**
+ * Create an indication of interest.
+ */
+export interface CreateIoiRequest {
+  notional_amount: string;
+
+  offering_id: string;
+
+  /**
+   * Required only when the offering's attached SPV has an NDA agreement.
+   */
+  nda_acceptance?: NdaAcceptanceRequest | null;
+}
+
+/**
  * Company identity embedded in an IOI list item.
  */
 export interface IoiCompanyResource {
@@ -154,6 +168,26 @@ export interface IoiResource {
 }
 
 /**
+ * Explicit electronic acceptance of the NDA rendered by the client.
+ */
+export interface NdaAcceptanceRequest {
+  /**
+   * Must be true; confirms affirmative assent.
+   */
+  accepted: boolean;
+
+  /**
+   * Exact agreement id returned by offering detail.
+   */
+  agreement_id: string;
+
+  /**
+   * Must be true; confirms the signer may bind the account-holder entity.
+   */
+  authority_confirmed: boolean;
+}
+
+/**
  * Public evidence that an NDA version was accepted. Signing IP and other
  * provenance remain audit-only and are never returned by this API.
  */
@@ -163,6 +197,19 @@ export interface NdaAcceptanceResource {
   agreement_id: string;
 
   version: number;
+}
+
+/**
+ * Update an indication of interest.
+ */
+export interface UpdateIoiRequest {
+  notional_amount: string;
+
+  /**
+   * Required when the SPV's current NDA version is newer than the IOI's latest
+   * acceptance. Irrelevant acceptances are rejected.
+   */
+  nda_acceptance?: NdaAcceptanceRequest | null;
 }
 
 export interface IoisCreateIoiResponse extends Shared.BaseResponse {
@@ -202,29 +249,7 @@ export interface IoisCreateIoiParams {
   /**
    * Body param: Required only when the offering's attached SPV has an NDA agreement.
    */
-  nda_acceptance?: IoisCreateIoiParams.NdaAcceptance | null;
-}
-
-export namespace IoisCreateIoiParams {
-  /**
-   * Required only when the offering's attached SPV has an NDA agreement.
-   */
-  export interface NdaAcceptance {
-    /**
-     * Must be true; confirms affirmative assent.
-     */
-    accepted: boolean;
-
-    /**
-     * Exact agreement id returned by offering detail.
-     */
-    agreement_id: string;
-
-    /**
-     * Must be true; confirms the signer may bind the account-holder entity.
-     */
-    authority_confirmed: boolean;
-  }
+  nda_acceptance?: NdaAcceptanceRequest | null;
 }
 
 export interface IoisDeleteIoiParams {
@@ -250,40 +275,20 @@ export interface IoisUpdateIoiParams {
    * Body param: Required when the SPV's current NDA version is newer than the IOI's
    * latest acceptance. Irrelevant acceptances are rejected.
    */
-  nda_acceptance?: IoisUpdateIoiParams.NdaAcceptance | null;
-}
-
-export namespace IoisUpdateIoiParams {
-  /**
-   * Required when the SPV's current NDA version is newer than the IOI's latest
-   * acceptance. Irrelevant acceptances are rejected.
-   */
-  export interface NdaAcceptance {
-    /**
-     * Must be true; confirms affirmative assent.
-     */
-    accepted: boolean;
-
-    /**
-     * Exact agreement id returned by offering detail.
-     */
-    agreement_id: string;
-
-    /**
-     * Must be true; confirms the signer may bind the account-holder entity.
-     */
-    authority_confirmed: boolean;
-  }
+  nda_acceptance?: NdaAcceptanceRequest | null;
 }
 
 export declare namespace Iois {
   export {
+    type CreateIoiRequest as CreateIoiRequest,
     type IoiCompanyResource as IoiCompanyResource,
     type IoiListingResource as IoiListingResource,
     type IoiListingResourceList as IoiListingResourceList,
     type IoiOfferingResource as IoiOfferingResource,
     type IoiResource as IoiResource,
+    type NdaAcceptanceRequest as NdaAcceptanceRequest,
     type NdaAcceptanceResource as NdaAcceptanceResource,
+    type UpdateIoiRequest as UpdateIoiRequest,
     type IoisCreateIoiResponse as IoisCreateIoiResponse,
     type IoisGetIoisResponse as IoisGetIoisResponse,
     type IoisUpdateIoiResponse as IoisUpdateIoiResponse,

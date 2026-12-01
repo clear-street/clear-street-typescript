@@ -6,6 +6,7 @@ import * as OrdersAPI from '../orders';
 import * as ScreenerAPI from '../screener';
 import * as EntitlementsAPI from './entitlements';
 import {
+  CreateEntitlementsRequest,
   DeleteEntitlementResponse,
   EntitlementAgreementResource,
   EntitlementAgreementResourceList,
@@ -24,9 +25,11 @@ import {
   EntitlementStatusResource,
   EntitlementStatusResourceList,
   Entitlements,
+  OptOutEntitlementsRequest,
 } from './entitlements';
 import * as MessagesAPI from './messages';
 import {
+  CreateFeedbackRequest,
   CreateFeedbackResponse,
   MessageGetMessageByIDParams,
   MessageGetMessageByIDResponse,
@@ -51,8 +54,13 @@ import {
 import * as ThreadsAPI from './threads';
 import {
   ContextItem,
+  ConversationMode,
+  CreateMessageRequest,
   CreateMessageResponse,
+  CreateThreadRequest,
   CreateThreadResponse,
+  DeepInsightsTarget,
+  DeepInsightsTargetType,
   Message,
   MessageContent,
   MessageContentPart,
@@ -117,6 +125,19 @@ export interface ActionButton {
    */
   structuredAction?: StructuredActionButtonAction | null;
 }
+
+/**
+ * Capability allowlist for structured actions.
+ *
+ * Clients declare which capabilities they support when starting a run. Omni AI
+ * will only emit structured actions that match the declared capabilities.
+ */
+export type Capability =
+  | 'PREFILL_ORDER'
+  | 'OPEN_CHART'
+  | 'OPEN_SCREENER'
+  | 'OPEN_ENTITLEMENT_CONSENT'
+  | 'RENDER_UI';
 
 /**
  * Typed chart payload rendered inline in assistant content.
@@ -745,6 +766,7 @@ OmniAI.Threads = Threads;
 export declare namespace OmniAI {
   export {
     type ActionButton as ActionButton,
+    type Capability as Capability,
     type ChartPayload as ChartPayload,
     type ChartPoint as ChartPoint,
     type ChartSeries as ChartSeries,
@@ -778,6 +800,7 @@ export declare namespace OmniAI {
 
   export {
     Entitlements as Entitlements,
+    type CreateEntitlementsRequest as CreateEntitlementsRequest,
     type DeleteEntitlementResponse as DeleteEntitlementResponse,
     type EntitlementAgreementResource as EntitlementAgreementResource,
     type EntitlementAgreementResourceList as EntitlementAgreementResourceList,
@@ -785,6 +808,7 @@ export declare namespace OmniAI {
     type EntitlementResourceList as EntitlementResourceList,
     type EntitlementStatusResource as EntitlementStatusResource,
     type EntitlementStatusResourceList as EntitlementStatusResourceList,
+    type OptOutEntitlementsRequest as OptOutEntitlementsRequest,
     type EntitlementCreateEntitlementsResponse as EntitlementCreateEntitlementsResponse,
     type EntitlementDeleteEntitlementResponse as EntitlementDeleteEntitlementResponse,
     type EntitlementGetEntitlementAgreementsResponse as EntitlementGetEntitlementAgreementsResponse,
@@ -799,6 +823,7 @@ export declare namespace OmniAI {
 
   export {
     Messages as Messages,
+    type CreateFeedbackRequest as CreateFeedbackRequest,
     type CreateFeedbackResponse as CreateFeedbackResponse,
     type MessageGetMessageByIDResponse as MessageGetMessageByIDResponse,
     type MessageSubmitFeedbackResponse as MessageSubmitFeedbackResponse,
@@ -823,8 +848,13 @@ export declare namespace OmniAI {
   export {
     Threads as Threads,
     type ContextItem as ContextItem,
+    type ConversationMode as ConversationMode,
+    type CreateMessageRequest as CreateMessageRequest,
     type CreateMessageResponse as CreateMessageResponse,
+    type CreateThreadRequest as CreateThreadRequest,
     type CreateThreadResponse as CreateThreadResponse,
+    type DeepInsightsTarget as DeepInsightsTarget,
+    type DeepInsightsTargetType as DeepInsightsTargetType,
     type Message as Message,
     type MessageContent as MessageContent,
     type MessageContentPart as MessageContentPart,

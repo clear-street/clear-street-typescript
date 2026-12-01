@@ -1,7 +1,6 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
-import * as PositionsAPI from './positions';
 import * as Shared from '../shared';
 import * as OrdersAPI from './orders';
 import * as V1API from './v1';
@@ -168,6 +167,14 @@ export class Positions extends APIResource {
       ...options,
     });
   }
+}
+
+export interface ClosePositionRequest {
+  /**
+   * Whether to cancel existing open orders for the position before submitting
+   * closing orders.
+   */
+  cancel_orders?: boolean | null;
 }
 
 /**
@@ -449,6 +456,35 @@ export type PositionInstructionStatus =
   | 'UNKNOWN';
 
 /**
+ * A position instruction to submit.
+ *
+ * Use `DELETE /accounts/{account_id}/positions/instructions/{instruction_id}` to
+ * cancel an outstanding instruction.
+ */
+export interface PositionInstructionSubmissionRequest {
+  /**
+   * The action to take.
+   */
+  instruction_type: PositionInstructionType;
+
+  /**
+   * Identifier of the options contract to act on. Unknown ids return 404.
+   */
+  instrument_id: string;
+
+  /**
+   * Number of contracts to include in the instruction.
+   */
+  quantity: string;
+
+  /**
+   * Caller-supplied idempotency key. Echoed on the response. The server generates a
+   * unique id when omitted.
+   */
+  client_instruction_id?: string | null;
+}
+
+/**
  * The action to take against an options position.
  */
 export type PositionInstructionType = 'EXERCISE' | 'DO_NOT_EXERCISE' | 'CONTRARY_EXERCISE';
@@ -574,47 +610,18 @@ export interface PositionGetPositionsParams {
 }
 
 export interface PositionSubmitPositionInstructionsParams {
-  instructions: Array<PositionSubmitPositionInstructionsParams.Instruction>;
-}
-
-export namespace PositionSubmitPositionInstructionsParams {
-  /**
-   * A position instruction to submit.
-   *
-   * Use `DELETE /accounts/{account_id}/positions/instructions/{instruction_id}` to
-   * cancel an outstanding instruction.
-   */
-  export interface Instruction {
-    /**
-     * The action to take.
-     */
-    instruction_type: PositionsAPI.PositionInstructionType;
-
-    /**
-     * Identifier of the options contract to act on. Unknown ids return 404.
-     */
-    instrument_id: string;
-
-    /**
-     * Number of contracts to include in the instruction.
-     */
-    quantity: string;
-
-    /**
-     * Caller-supplied idempotency key. Echoed on the response. The server generates a
-     * unique id when omitted.
-     */
-    client_instruction_id?: string | null;
-  }
+  instructions: Array<PositionInstructionSubmissionRequest>;
 }
 
 export declare namespace Positions {
   export {
+    type ClosePositionRequest as ClosePositionRequest,
     type Position as Position,
     type PositionInstruction as PositionInstruction,
     type PositionInstructionList as PositionInstructionList,
     type PositionInstructionRejection as PositionInstructionRejection,
     type PositionInstructionStatus as PositionInstructionStatus,
+    type PositionInstructionSubmissionRequest as PositionInstructionSubmissionRequest,
     type PositionInstructionType as PositionInstructionType,
     type PositionList as PositionList,
     type PositionType as PositionType,

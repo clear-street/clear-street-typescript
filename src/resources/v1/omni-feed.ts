@@ -71,6 +71,26 @@ export class OmniFeed extends APIResource {
 }
 
 /**
+ * One interaction with one feed item.
+ */
+export interface FeedEvent {
+  /**
+   * The feed item the event concerns.
+   */
+  item_id: string;
+
+  /**
+   * What happened.
+   */
+  type: FeedEventType;
+}
+
+/**
+ * What the caller did with a feed item.
+ */
+export type FeedEventType = 'seen' | 'click' | 'upvote' | 'downvote';
+
+/**
  * One item in the caller's feed.
  */
 export interface FeedItem {
@@ -155,6 +175,16 @@ export interface FeedPage {
   next_cursor?: string | null;
 }
 
+/**
+ * A feed event to record.
+ */
+export interface PostFeedEventRequest {
+  /**
+   * The event to record.
+   */
+  event: FeedEvent;
+}
+
 export interface OmniFeedGetFeedResponse extends Shared.BaseResponse {
   /**
    * One page of the caller's feed.
@@ -184,33 +214,19 @@ export interface OmniFeedPostFeedEventParams {
   /**
    * The event to record.
    */
-  event: OmniFeedPostFeedEventParams.Event;
-}
-
-export namespace OmniFeedPostFeedEventParams {
-  /**
-   * The event to record.
-   */
-  export interface Event {
-    /**
-     * The feed item the event concerns.
-     */
-    item_id: string;
-
-    /**
-     * What happened.
-     */
-    type: 'seen' | 'click' | 'upvote' | 'downvote';
-  }
+  event: FeedEvent;
 }
 
 export declare namespace OmniFeed {
   export {
+    type FeedEvent as FeedEvent,
+    type FeedEventType as FeedEventType,
     type FeedItem as FeedItem,
     type FeedItemKind as FeedItemKind,
     type FeedItemMetric as FeedItemMetric,
     type FeedMetricType as FeedMetricType,
     type FeedPage as FeedPage,
+    type PostFeedEventRequest as PostFeedEventRequest,
     type OmniFeedGetFeedResponse as OmniFeedGetFeedResponse,
     type OmniFeedGetFeedParams as OmniFeedGetFeedParams,
     type OmniFeedPostFeedEventParams as OmniFeedPostFeedEventParams,

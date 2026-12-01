@@ -247,6 +247,37 @@ export interface Combination {
 }
 
 /**
+ * Request body for creating or updating a saved screener configuration
+ */
+export interface CreateScreenerRequest {
+  /**
+   * Structured field references to include when running this screener
+   */
+  columns?: Array<FieldRef> | null;
+
+  /**
+   * Structured search filter criteria
+   */
+  filters?: Array<SearchFilter> | null;
+
+  /**
+   * The name for this screener configuration
+   */
+  name?: string | null;
+
+  /**
+   * Whether any user may fetch this screener by id. Omit to leave the existing value
+   * unchanged (defaults to `false` when creating).
+   */
+  shared?: boolean | null;
+
+  /**
+   * Multi-field sort specifications
+   */
+  sorts?: Array<SortSpec> | null;
+}
+
+/**
  * The enum universes every other section's values are drawn from.
  */
 export interface Enums {
@@ -537,6 +568,75 @@ export type OperatorArg =
   | 'CASE_INSENSITIVE';
 
 /**
+ * Base64URL-encoded pagination token
+ */
+export type Pagination = string;
+
+/**
+ * Pagination parameters for list endpoints
+ *
+ * **Important:** `page_token` contains both limit and offset. When `page_token` is
+ * provided, `page_size` is ignored. Only use `page_size` for the first request.
+ */
+export interface PaginationParams {
+  /**
+   * The number of items to return per page (only used when page_token is not
+   * provided)
+   */
+  page_size?: number | null;
+
+  /**
+   * Token for retrieving the next page of results. Contains encoded pagination state
+   * (limit + offset). When provided, page_size is ignored.
+   */
+  page_token?: Pagination | null;
+}
+
+/**
+ * Request body for partially updating a saved screener configuration.
+ *
+ * Every field is optional. Omitting a field, or sending it as `null`, leaves the
+ * stored value unchanged. Sending a field's empty value clears it: `columns: []`
+ * clears the stored columns, `sorts: []` clears the stored sort, and `filters: []`
+ * clears the stored filters. `name` has no empty value that clears it --
+ * `name: ""` is rejected. `shared` has no empty value either -- `shared: false`
+ * sets it to `false`, it does not clear anything.
+ *
+ * Unknown fields are rejected.
+ */
+export interface PatchScreenerRequest {
+  /**
+   * Structured field references to include when running this screener. Omit or send
+   * `null` to leave unchanged; `[]` clears the stored columns.
+   */
+  columns?: Array<FieldRef> | null;
+
+  /**
+   * Structured search filter criteria. Omit or send `null` to leave unchanged; `[]`
+   * clears the stored filters.
+   */
+  filters?: Array<SearchFilter> | null;
+
+  /**
+   * The name for this screener configuration. Omit or send `null` to leave
+   * unchanged. Cannot be set to an empty string.
+   */
+  name?: string | null;
+
+  /**
+   * Whether any user may fetch this screener by id. Omit or send `null` to leave
+   * unchanged. `false` is a value, not a clear.
+   */
+  shared?: boolean | null;
+
+  /**
+   * Multi-field sort specifications. Omit or send `null` to leave unchanged; `[]`
+   * clears the stored sort.
+   */
+  sorts?: Array<SortSpec> | null;
+}
+
+/**
  * Request-side semantics: how to turn the catalog data into a valid
  * `POST /screener` call.
  */
@@ -635,6 +735,31 @@ export type ScreenerEntryList = Array<ScreenerEntry>;
 export type ScreenerRow = Array<ScreenerColumn>;
 
 export type ScreenerRowList = Array<ScreenerRow>;
+
+/**
+ * Request body for POST /screener.
+ */
+export interface ScreenerSearchRequest extends PaginationParams {
+  /**
+   * Subset of fields to include in the response.
+   */
+  columns?: Array<FieldRef> | null;
+
+  /**
+   * Filter conditions to apply.
+   */
+  filters?: Array<SearchFilter> | null;
+
+  /**
+   * Whether string sorts should be case-sensitive (default: false).
+   */
+  sort_case_sensitive?: boolean | null;
+
+  /**
+   * Multi-field sort specifications.
+   */
+  sorts?: Array<SortSpec> | null;
+}
 
 /**
  * A single filter condition.
@@ -876,7 +1001,7 @@ export interface ScreenerSearchScreenerParams {
    * Token for retrieving the next page of results. Contains encoded pagination state
    * (limit + offset). When provided, page_size is ignored.
    */
-  page_token?: string | null;
+  page_token?: Pagination | null;
 
   /**
    * Whether string sorts should be case-sensitive (default: false).
@@ -893,6 +1018,7 @@ export declare namespace Screener {
   export {
     type Catalog as Catalog,
     type Combination as Combination,
+    type CreateScreenerRequest as CreateScreenerRequest,
     type Enums as Enums,
     type FieldColumns as FieldColumns,
     type FieldKind as FieldKind,
@@ -908,12 +1034,16 @@ export declare namespace Screener {
     type ModifierDef as ModifierDef,
     type ModifierOp as ModifierOp,
     type OperatorArg as OperatorArg,
+    type Pagination as Pagination,
+    type PaginationParams as PaginationParams,
+    type PatchScreenerRequest as PatchScreenerRequest,
     type Rules as Rules,
     type ScreenerColumn as ScreenerColumn,
     type ScreenerEntry as ScreenerEntry,
     type ScreenerEntryList as ScreenerEntryList,
     type ScreenerRow as ScreenerRow,
     type ScreenerRowList as ScreenerRowList,
+    type ScreenerSearchRequest as ScreenerSearchRequest,
     type SearchFilter as SearchFilter,
     type SortSpec as SortSpec,
     type Variable as Variable,

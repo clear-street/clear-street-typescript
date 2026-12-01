@@ -199,6 +199,33 @@ export interface ContextItem {
 }
 
 /**
+ * Thread creation mode.
+ */
+export type ConversationMode = 'instant' | 'deep_insights';
+
+/**
+ * Continue-thread message creation request body.
+ */
+export interface CreateMessageRequest {
+  text: string;
+
+  /**
+   * Selected account for creation or the first account-linked turn. Omit for an
+   * unlinked conversation. An existing account link remains authoritative even when
+   * another account is selected.
+   */
+  account_id?: number | null;
+
+  capabilities?: Array<OmniAIAPI.Capability>;
+
+  /**
+   * Snapshots for this instant-chat message. Omission does not remove earlier
+   * attachments.
+   */
+  context?: TurnContext | null;
+}
+
+/**
  * Response payload for continuing a thread with a new message.
  */
 export interface CreateMessageResponse {
@@ -214,6 +241,39 @@ export interface CreateMessageResponse {
    * includes it.
    */
   user_message_seq: number;
+}
+
+/**
+ * Create-thread request body.
+ */
+export interface CreateThreadRequest {
+  /**
+   * Thread creation mode.
+   */
+  type: ConversationMode;
+
+  /**
+   * Selected account for creation or the first account-linked turn. Omit for an
+   * unlinked conversation. An existing account link remains authoritative even when
+   * another account is selected.
+   */
+  account_id?: number | null;
+
+  capabilities?: Array<OmniAIAPI.Capability>;
+
+  /**
+   * Snapshots for the first instant-chat message. Omit to attach no new context.
+   */
+  context?: TurnContext | null;
+
+  /**
+   * Deep-insights target payload.
+   */
+  target?: DeepInsightsTarget | null;
+
+  text?: string | null;
+
+  thesis?: string | null;
 }
 
 /**
@@ -233,6 +293,23 @@ export interface CreateThreadResponse {
    */
   user_message_seq: number;
 }
+
+/**
+ * Deep-insights target payload.
+ */
+export interface DeepInsightsTarget {
+  ticker: string;
+
+  /**
+   * Deep-insights target type. Launch supports ticker-only.
+   */
+  type: DeepInsightsTargetType;
+}
+
+/**
+ * Deep-insights target type. Launch supports ticker-only.
+ */
+export type DeepInsightsTargetType = 'ticker';
 
 /**
  * Final immutable message.
@@ -436,9 +513,7 @@ export interface ThreadCreateMessageParams {
    */
   account_id?: number | null;
 
-  capabilities?: Array<
-    'PREFILL_ORDER' | 'OPEN_CHART' | 'OPEN_SCREENER' | 'OPEN_ENTITLEMENT_CONSENT' | 'RENDER_UI'
-  >;
+  capabilities?: Array<OmniAIAPI.Capability>;
 
   /**
    * Snapshots for this instant-chat message. Omission does not remove earlier
@@ -451,7 +526,7 @@ export interface ThreadCreateThreadParams {
   /**
    * Thread creation mode.
    */
-  type: 'instant' | 'deep_insights';
+  type: ConversationMode;
 
   /**
    * Selected account for creation or the first account-linked turn. Omit for an
@@ -460,9 +535,7 @@ export interface ThreadCreateThreadParams {
    */
   account_id?: number | null;
 
-  capabilities?: Array<
-    'PREFILL_ORDER' | 'OPEN_CHART' | 'OPEN_SCREENER' | 'OPEN_ENTITLEMENT_CONSENT' | 'RENDER_UI'
-  >;
+  capabilities?: Array<OmniAIAPI.Capability>;
 
   /**
    * Snapshots for the first instant-chat message. Omit to attach no new context.
@@ -472,25 +545,11 @@ export interface ThreadCreateThreadParams {
   /**
    * Deep-insights target payload.
    */
-  target?: ThreadCreateThreadParams.Target | null;
+  target?: DeepInsightsTarget | null;
 
   text?: string | null;
 
   thesis?: string | null;
-}
-
-export namespace ThreadCreateThreadParams {
-  /**
-   * Deep-insights target payload.
-   */
-  export interface Target {
-    ticker: string;
-
-    /**
-     * Deep-insights target type. Launch supports ticker-only.
-     */
-    type: 'ticker';
-  }
 }
 
 export interface ThreadGetMessagesParams {
@@ -558,8 +617,13 @@ export interface ThreadGetThreadsParams {
 export declare namespace Threads {
   export {
     type ContextItem as ContextItem,
+    type ConversationMode as ConversationMode,
+    type CreateMessageRequest as CreateMessageRequest,
     type CreateMessageResponse as CreateMessageResponse,
+    type CreateThreadRequest as CreateThreadRequest,
     type CreateThreadResponse as CreateThreadResponse,
+    type DeepInsightsTarget as DeepInsightsTarget,
+    type DeepInsightsTargetType as DeepInsightsTargetType,
     type Message as Message,
     type MessageContent as MessageContent,
     type MessageContentPart as MessageContentPart,

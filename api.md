@@ -44,6 +44,8 @@ Types:
 - <code><a href="./src/resources/v1/accounts.ts">PortfolioHistorySegment</a></code>
 - <code><a href="./src/resources/v1/accounts.ts">PredictionMarketBalances</a></code>
 - <code><a href="./src/resources/v1/accounts.ts">RiskSettings</a></code>
+- <code><a href="./src/resources/v1/accounts.ts">RiskSettingsUpdate</a></code>
+- <code><a href="./src/resources/v1/accounts.ts">UpdateAccountSettingsRequest</a></code>
 - <code><a href="./src/resources/v1/accounts.ts">AccountGetAccountBalancesResponse</a></code>
 - <code><a href="./src/resources/v1/accounts.ts">AccountGetAccountByIDResponse</a></code>
 - <code><a href="./src/resources/v1/accounts.ts">AccountGetAccountsResponse</a></code>
@@ -255,6 +257,7 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">ActionButton</a></code>
+- <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">Capability</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">ChartPayload</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">ChartPoint</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">ChartSeries</a></code>
@@ -289,6 +292,7 @@ Types:
 
 Types:
 
+- <code><a href="./src/resources/v1/omni-ai/entitlements.ts">CreateEntitlementsRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">DeleteEntitlementResponse</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementAgreementResource</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementAgreementResourceList</a></code>
@@ -296,6 +300,7 @@ Types:
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementResourceList</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementStatusResource</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementStatusResourceList</a></code>
+- <code><a href="./src/resources/v1/omni-ai/entitlements.ts">OptOutEntitlementsRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementCreateEntitlementsResponse</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementDeleteEntitlementResponse</a></code>
 - <code><a href="./src/resources/v1/omni-ai/entitlements.ts">EntitlementGetEntitlementAgreementsResponse</a></code>
@@ -316,6 +321,7 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/v1/omni-ai/messages.ts">CreateFeedbackRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/messages.ts">CreateFeedbackResponse</a></code>
 - <code><a href="./src/resources/v1/omni-ai/messages.ts">MessageGetMessageByIDResponse</a></code>
 - <code><a href="./src/resources/v1/omni-ai/messages.ts">MessageSubmitFeedbackResponse</a></code>
@@ -348,8 +354,13 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/v1/omni-ai/threads.ts">ContextItem</a></code>
+- <code><a href="./src/resources/v1/omni-ai/threads.ts">ConversationMode</a></code>
+- <code><a href="./src/resources/v1/omni-ai/threads.ts">CreateMessageRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/threads.ts">CreateMessageResponse</a></code>
+- <code><a href="./src/resources/v1/omni-ai/threads.ts">CreateThreadRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/threads.ts">CreateThreadResponse</a></code>
+- <code><a href="./src/resources/v1/omni-ai/threads.ts">DeepInsightsTarget</a></code>
+- <code><a href="./src/resources/v1/omni-ai/threads.ts">DeepInsightsTargetType</a></code>
 - <code><a href="./src/resources/v1/omni-ai/threads.ts">Message</a></code>
 - <code><a href="./src/resources/v1/omni-ai/threads.ts">MessageContent</a></code>
 - <code><a href="./src/resources/v1/omni-ai/threads.ts">MessageContentPart</a></code>
@@ -379,11 +390,14 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/v1/omni-feed.ts">FeedEvent</a></code>
+- <code><a href="./src/resources/v1/omni-feed.ts">FeedEventType</a></code>
 - <code><a href="./src/resources/v1/omni-feed.ts">FeedItem</a></code>
 - <code><a href="./src/resources/v1/omni-feed.ts">FeedItemKind</a></code>
 - <code><a href="./src/resources/v1/omni-feed.ts">FeedItemMetric</a></code>
 - <code><a href="./src/resources/v1/omni-feed.ts">FeedMetricType</a></code>
 - <code><a href="./src/resources/v1/omni-feed.ts">FeedPage</a></code>
+- <code><a href="./src/resources/v1/omni-feed.ts">PostFeedEventRequest</a></code>
 - <code><a href="./src/resources/v1/omni-feed.ts">OmniFeedGetFeedResponse</a></code>
 
 Methods:
@@ -403,6 +417,8 @@ Types:
 - <code><a href="./src/resources/v1/orders.ts">ExecutionList</a></code>
 - <code><a href="./src/resources/v1/orders.ts">Fees</a></code>
 - <code><a href="./src/resources/v1/orders.ts">InstrumentIDOrSymbol</a></code>
+- <code><a href="./src/resources/v1/orders.ts">NewOrderMultilegLegRequest</a></code>
+- <code><a href="./src/resources/v1/orders.ts">NewOrderMultilegRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">NewOrderRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">Order</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderLeg</a></code>
@@ -418,11 +434,13 @@ Types:
 - <code><a href="./src/resources/v1/orders.ts">OrderPreviewPosition</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderStatus</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderStrategy</a></code>
+- <code><a href="./src/resources/v1/orders.ts">OrderSubmissionRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderType</a></code>
 - <code><a href="./src/resources/v1/orders.ts">ReplaceOrderRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">RequestOrderType</a></code>
 - <code><a href="./src/resources/v1/orders.ts">RequestPositionEffect</a></code>
 - <code><a href="./src/resources/v1/orders.ts">RequestTimeInForce</a></code>
+- <code><a href="./src/resources/v1/orders.ts">SecurityIdentifier</a></code>
 - <code><a href="./src/resources/v1/orders.ts">Side</a></code>
 - <code><a href="./src/resources/v1/orders.ts">TimeInForce</a></code>
 - <code><a href="./src/resources/v1/orders.ts">TrailingOffsetType</a></code>
@@ -450,11 +468,13 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/v1/positions.ts">ClosePositionRequest</a></code>
 - <code><a href="./src/resources/v1/positions.ts">Position</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionInstruction</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionInstructionList</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionInstructionRejection</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionInstructionStatus</a></code>
+- <code><a href="./src/resources/v1/positions.ts">PositionInstructionSubmissionRequest</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionInstructionType</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionList</a></code>
 - <code><a href="./src/resources/v1/positions.ts">PositionType</a></code>
@@ -515,12 +535,15 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/v1/private-markets/iois.ts">CreateIoiRequest</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoiCompanyResource</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoiListingResource</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoiListingResourceList</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoiOfferingResource</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoiResource</a></code>
+- <code><a href="./src/resources/v1/private-markets/iois.ts">NdaAcceptanceRequest</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">NdaAcceptanceResource</a></code>
+- <code><a href="./src/resources/v1/private-markets/iois.ts">UpdateIoiRequest</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoisCreateIoiResponse</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoisGetIoisResponse</a></code>
 - <code><a href="./src/resources/v1/private-markets/iois.ts">IoisUpdateIoiResponse</a></code>
@@ -568,6 +591,7 @@ Types:
 
 - <code><a href="./src/resources/v1/screener.ts">Catalog</a></code>
 - <code><a href="./src/resources/v1/screener.ts">Combination</a></code>
+- <code><a href="./src/resources/v1/screener.ts">CreateScreenerRequest</a></code>
 - <code><a href="./src/resources/v1/screener.ts">Enums</a></code>
 - <code><a href="./src/resources/v1/screener.ts">FieldColumns</a></code>
 - <code><a href="./src/resources/v1/screener.ts">FieldKind</a></code>
@@ -583,12 +607,16 @@ Types:
 - <code><a href="./src/resources/v1/screener.ts">ModifierDef</a></code>
 - <code><a href="./src/resources/v1/screener.ts">ModifierOp</a></code>
 - <code><a href="./src/resources/v1/screener.ts">OperatorArg</a></code>
+- <code><a href="./src/resources/v1/screener.ts">Pagination</a></code>
+- <code><a href="./src/resources/v1/screener.ts">PaginationParams</a></code>
+- <code><a href="./src/resources/v1/screener.ts">PatchScreenerRequest</a></code>
 - <code><a href="./src/resources/v1/screener.ts">Rules</a></code>
 - <code><a href="./src/resources/v1/screener.ts">ScreenerColumn</a></code>
 - <code><a href="./src/resources/v1/screener.ts">ScreenerEntry</a></code>
 - <code><a href="./src/resources/v1/screener.ts">ScreenerEntryList</a></code>
 - <code><a href="./src/resources/v1/screener.ts">ScreenerRow</a></code>
 - <code><a href="./src/resources/v1/screener.ts">ScreenerRowList</a></code>
+- <code><a href="./src/resources/v1/screener.ts">ScreenerSearchRequest</a></code>
 - <code><a href="./src/resources/v1/screener.ts">SearchFilter</a></code>
 - <code><a href="./src/resources/v1/screener.ts">SortSpec</a></code>
 - <code><a href="./src/resources/v1/screener.ts">Variable</a></code>
@@ -617,6 +645,8 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/v1/watchlist.ts">AddWatchlistItemData</a></code>
+- <code><a href="./src/resources/v1/watchlist.ts">AddWatchlistItemRequest</a></code>
+- <code><a href="./src/resources/v1/watchlist.ts">CreateWatchlistRequest</a></code>
 - <code><a href="./src/resources/v1/watchlist.ts">WatchlistDetail</a></code>
 - <code><a href="./src/resources/v1/watchlist.ts">WatchlistEntry</a></code>
 - <code><a href="./src/resources/v1/watchlist.ts">WatchlistEntryList</a></code>

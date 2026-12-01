@@ -42,6 +42,8 @@ import {
   PortfolioHistorySegment,
   PredictionMarketBalances,
   RiskSettings,
+  RiskSettingsUpdate,
+  UpdateAccountSettingsRequest,
 } from './accounts';
 import * as APIVersionAPI from './api-version';
 import { APIVersion, APIVersionGetVersionResponse, Version } from './api-version';
@@ -127,6 +129,8 @@ import {
 } from './locates';
 import * as OmniFeedAPI from './omni-feed';
 import {
+  FeedEvent,
+  FeedEventType,
   FeedItem,
   FeedItemKind,
   FeedItemMetric,
@@ -136,6 +140,7 @@ import {
   OmniFeedGetFeedParams,
   OmniFeedGetFeedResponse,
   OmniFeedPostFeedEventParams,
+  PostFeedEventRequest,
 } from './omni-feed';
 import * as OrdersAPI from './orders';
 import {
@@ -147,6 +152,8 @@ import {
   ExecutionList,
   Fees,
   InstrumentIDOrSymbol,
+  NewOrderMultilegLegRequest,
+  NewOrderMultilegRequest,
   NewOrderRequest,
   Order,
   OrderCancelAllOpenOrdersParams,
@@ -176,6 +183,7 @@ import {
   OrderReplaceOrderResponse,
   OrderStatus,
   OrderStrategy,
+  OrderSubmissionRequest,
   OrderSubmitOrdersParams,
   OrderSubmitOrdersResponse,
   OrderType,
@@ -184,12 +192,14 @@ import {
   RequestOrderType,
   RequestPositionEffect,
   RequestTimeInForce,
+  SecurityIdentifier,
   Side,
   TimeInForce,
   TrailingOffsetType,
 } from './orders';
 import * as PositionsAPI from './positions';
 import {
+  ClosePositionRequest,
   Position,
   PositionCancelPositionInstructionParams,
   PositionCancelPositionInstructionResponse,
@@ -205,6 +215,7 @@ import {
   PositionInstructionList,
   PositionInstructionRejection,
   PositionInstructionStatus,
+  PositionInstructionSubmissionRequest,
   PositionInstructionType,
   PositionList,
   PositionSubmitPositionInstructionsParams,
@@ -216,6 +227,7 @@ import * as ScreenerAPI from './screener';
 import {
   Catalog,
   Combination,
+  CreateScreenerRequest,
   Enums,
   FieldColumns,
   FieldKind,
@@ -231,6 +243,9 @@ import {
   ModifierDef,
   ModifierOp,
   OperatorArg,
+  Pagination,
+  PaginationParams,
+  PatchScreenerRequest,
   Rules,
   Screener,
   ScreenerColumn,
@@ -247,6 +262,7 @@ import {
   ScreenerReplaceScreenerResponse,
   ScreenerRow,
   ScreenerRowList,
+  ScreenerSearchRequest,
   ScreenerSearchScreenerParams,
   ScreenerSearchScreenerResponse,
   SearchFilter,
@@ -257,6 +273,8 @@ import {
 import * as WatchlistAPI from './watchlist';
 import {
   AddWatchlistItemData,
+  AddWatchlistItemRequest,
+  CreateWatchlistRequest,
   Watchlist,
   WatchlistAddWatchlistItemParams,
   WatchlistAddWatchlistItemResponse,
@@ -321,6 +339,7 @@ import {
 import * as OmniAIAPI from './omni-ai/omni-ai';
 import {
   ActionButton,
+  Capability,
   ChartPayload,
   ChartPoint,
   ChartSeries,
@@ -458,6 +477,8 @@ export declare namespace V1 {
     type PortfolioHistorySegment as PortfolioHistorySegment,
     type PredictionMarketBalances as PredictionMarketBalances,
     type RiskSettings as RiskSettings,
+    type RiskSettingsUpdate as RiskSettingsUpdate,
+    type UpdateAccountSettingsRequest as UpdateAccountSettingsRequest,
     type AccountGetAccountBalancesResponse as AccountGetAccountBalancesResponse,
     type AccountGetAccountByIDResponse as AccountGetAccountByIDResponse,
     type AccountGetAccountsResponse as AccountGetAccountsResponse,
@@ -605,6 +626,7 @@ export declare namespace V1 {
   export {
     OmniAI as OmniAI,
     type ActionButton as ActionButton,
+    type Capability as Capability,
     type ChartPayload as ChartPayload,
     type ChartPoint as ChartPoint,
     type ChartSeries as ChartSeries,
@@ -638,11 +660,14 @@ export declare namespace V1 {
 
   export {
     OmniFeed as OmniFeed,
+    type FeedEvent as FeedEvent,
+    type FeedEventType as FeedEventType,
     type FeedItem as FeedItem,
     type FeedItemKind as FeedItemKind,
     type FeedItemMetric as FeedItemMetric,
     type FeedMetricType as FeedMetricType,
     type FeedPage as FeedPage,
+    type PostFeedEventRequest as PostFeedEventRequest,
     type OmniFeedGetFeedResponse as OmniFeedGetFeedResponse,
     type OmniFeedGetFeedParams as OmniFeedGetFeedParams,
     type OmniFeedPostFeedEventParams as OmniFeedPostFeedEventParams,
@@ -658,6 +683,8 @@ export declare namespace V1 {
     type ExecutionList as ExecutionList,
     type Fees as Fees,
     type InstrumentIDOrSymbol as InstrumentIDOrSymbol,
+    type NewOrderMultilegLegRequest as NewOrderMultilegLegRequest,
+    type NewOrderMultilegRequest as NewOrderMultilegRequest,
     type NewOrderRequest as NewOrderRequest,
     type Order as Order,
     type OrderLeg as OrderLeg,
@@ -673,11 +700,13 @@ export declare namespace V1 {
     type OrderPreviewPosition as OrderPreviewPosition,
     type OrderStatus as OrderStatus,
     type OrderStrategy as OrderStrategy,
+    type OrderSubmissionRequest as OrderSubmissionRequest,
     type OrderType as OrderType,
     type ReplaceOrderRequest as ReplaceOrderRequest,
     type RequestOrderType as RequestOrderType,
     type RequestPositionEffect as RequestPositionEffect,
     type RequestTimeInForce as RequestTimeInForce,
+    type SecurityIdentifier as SecurityIdentifier,
     type Side as Side,
     type TimeInForce as TimeInForce,
     type TrailingOffsetType as TrailingOffsetType,
@@ -701,11 +730,13 @@ export declare namespace V1 {
 
   export {
     Positions as Positions,
+    type ClosePositionRequest as ClosePositionRequest,
     type Position as Position,
     type PositionInstruction as PositionInstruction,
     type PositionInstructionList as PositionInstructionList,
     type PositionInstructionRejection as PositionInstructionRejection,
     type PositionInstructionStatus as PositionInstructionStatus,
+    type PositionInstructionSubmissionRequest as PositionInstructionSubmissionRequest,
     type PositionInstructionType as PositionInstructionType,
     type PositionList as PositionList,
     type PositionType as PositionType,
@@ -760,6 +791,7 @@ export declare namespace V1 {
     Screener as Screener,
     type Catalog as Catalog,
     type Combination as Combination,
+    type CreateScreenerRequest as CreateScreenerRequest,
     type Enums as Enums,
     type FieldColumns as FieldColumns,
     type FieldKind as FieldKind,
@@ -775,12 +807,16 @@ export declare namespace V1 {
     type ModifierDef as ModifierDef,
     type ModifierOp as ModifierOp,
     type OperatorArg as OperatorArg,
+    type Pagination as Pagination,
+    type PaginationParams as PaginationParams,
+    type PatchScreenerRequest as PatchScreenerRequest,
     type Rules as Rules,
     type ScreenerColumn as ScreenerColumn,
     type ScreenerEntry as ScreenerEntry,
     type ScreenerEntryList as ScreenerEntryList,
     type ScreenerRow as ScreenerRow,
     type ScreenerRowList as ScreenerRowList,
+    type ScreenerSearchRequest as ScreenerSearchRequest,
     type SearchFilter as SearchFilter,
     type SortSpec as SortSpec,
     type Variable as Variable,
@@ -801,6 +837,8 @@ export declare namespace V1 {
   export {
     Watchlist as Watchlist,
     type AddWatchlistItemData as AddWatchlistItemData,
+    type AddWatchlistItemRequest as AddWatchlistItemRequest,
+    type CreateWatchlistRequest as CreateWatchlistRequest,
     type WatchlistDetail as WatchlistDetail,
     type WatchlistEntry as WatchlistEntry,
     type WatchlistEntryList as WatchlistEntryList,

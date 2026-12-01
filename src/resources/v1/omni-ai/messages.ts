@@ -58,6 +58,28 @@ export class Messages extends APIResource {
   }
 }
 
+export interface CreateFeedbackRequest {
+  /**
+   * Feedback score (-1, 0, +1 or 1-5).
+   */
+  score: number;
+
+  /**
+   * Optional selection. Feedback always uses the thread's linked account.
+   */
+  account_id?: number | null;
+
+  /**
+   * Optional feedback comment
+   */
+  comment?: string;
+
+  /**
+   * Optional metadata
+   */
+  metadata?: unknown | null;
+}
+
 export interface CreateFeedbackResponse {
   created_at: string;
 
@@ -112,6 +134,7 @@ export interface MessageSubmitFeedbackParams {
 
 export declare namespace Messages {
   export {
+    type CreateFeedbackRequest as CreateFeedbackRequest,
     type CreateFeedbackResponse as CreateFeedbackResponse,
     type MessageGetMessageByIDResponse as MessageGetMessageByIDResponse,
     type MessageSubmitFeedbackResponse as MessageSubmitFeedbackResponse,

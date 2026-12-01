@@ -453,6 +453,72 @@ export interface Fees {
 export type InstrumentIDOrSymbol = string;
 
 /**
+ * A single leg in a multileg strategy request.
+ */
+export interface NewOrderMultilegLegRequest {
+  /**
+   * Ratio for the leg.
+   */
+  ratio: string;
+
+  /**
+   * Leg side (BUY or SELL).
+   */
+  side: Side;
+
+  /**
+   * Optional leg reference identifier.
+   */
+  id?: string | null;
+
+  /**
+   * Trading symbol (e.g. "AAPL" or OSI symbol for options)
+   */
+  instrument_id?: SecurityIdentifier | null;
+
+  /**
+   * Required. Open/close intent for this leg.
+   */
+  position_intent?: RequestPositionEffect | null;
+}
+
+/**
+ * Request to submit a new multileg order strategy.
+ */
+export interface NewOrderMultilegRequest {
+  /**
+   * Legs that compose the strategy.
+   */
+  legs: Array<NewOrderMultilegLegRequest>;
+
+  /**
+   * Type of order (currently MARKET or LIMIT for multileg strategy submission)
+   */
+  order_type: RequestOrderType;
+
+  /**
+   * Time in force
+   */
+  time_in_force: RequestTimeInForce;
+
+  /**
+   * Optional client-provided unique ID (idempotency). Required to be unique per
+   * account.
+   */
+  id?: string | null;
+
+  /**
+   * Strategy price, required for LIMIT orders.
+   */
+  limit_price?: string | null;
+
+  /**
+   * Optional strategy-level quantity. Multiplies leg quantities. Defaults to 1.
+   */
+  quantity?: string;
+}
+
+/**
  * Request to submit a new order
  */
 export interface NewOrderRequest {
@@ -1224,6 +1290,11 @@ export namespace OrderStrategy {
 }
 
 /**
+ * Request to submit an order.
+ */
+export type OrderSubmissionRequest = NewOrderMultilegRequest | NewOrderRequest;
+
+/**
  * Order type
  */
 export type OrderType =
@@ -1299,6 +1370,11 @@ export type RequestTimeInForce =
   | 'GOOD_TILL_DATE'
   | 'AT_OPEN'
   | 'AT_CLOSE';
+
+/**
+ * Trading symbol (e.g. "AAPL" or OSI symbol for options)
+ */
+export type SecurityIdentifier = string;
 
 /**
  * Side of the order (BUY or SELL).
@@ -1590,77 +1666,7 @@ export namespace OrderGetOrdersParams {
 }
 
 export interface OrderPreviewOrdersParams {
-  preview: Array<OrderPreviewOrdersParams.NewOrderMultilegRequest | NewOrderRequest>;
-}
-
-export namespace OrderPreviewOrdersParams {
-  /**
-   * Request to submit a new multileg order strategy.
-   */
-  export interface NewOrderMultilegRequest {
-    /**
-     * Legs that compose the strategy.
-     */
-    legs: Array<NewOrderMultilegRequest.Leg>;
-
-    /**
-     * Type of order (currently MARKET or LIMIT for multileg strategy submission)
-     */
-    order_type: OrdersAPI.RequestOrderType;
-
-    /**
-     * Time in force
-     */
-    time_in_force: OrdersAPI.RequestTimeInForce;
-
-    /**
-     * Optional client-provided unique ID (idempotency). Required to be unique per
-     * account.
-     */
-    id?: string | null;
-
-    /**
-     * Strategy price, required for LIMIT orders.
-     */
-    limit_price?: string | null;
-
-    /**
-     * Optional strategy-level quantity. Multiplies leg quantities. Defaults to 1.
-     */
-    quantity?: string;
-  }
-
-  export namespace NewOrderMultilegRequest {
-    /**
-     * A single leg in a multileg strategy request.
-     */
-    export interface Leg {
-      /**
-       * Ratio for the leg.
-       */
-      ratio: string;
-
-      /**
-       * Leg side (BUY or SELL).
-       */
-      side: OrdersAPI.Side;
-
-      /**
-       * Optional leg reference identifier.
-       */
-      id?: string | null;
-
-      /**
-       * Trading symbol (e.g. "AAPL" or OSI symbol for options)
-       */
-      instrument_id?: string | null;
-
-      /**
-       * Required. Open/close intent for this leg.
-       */
-      position_intent?: OrdersAPI.RequestPositionEffect | null;
-    }
-  }
+  preview: Array<OrderSubmissionRequest>;
 }
 
 export interface OrderReplaceOrderParams {
@@ -1701,77 +1707,7 @@ export interface OrderReplaceOrderParams {
 }
 
 export interface OrderSubmitOrdersParams {
-  orders: Array<OrderSubmitOrdersParams.NewOrderMultilegRequest | NewOrderRequest>;
-}
-
-export namespace OrderSubmitOrdersParams {
-  /**
-   * Request to submit a new multileg order strategy.
-   */
-  export interface NewOrderMultilegRequest {
-    /**
-     * Legs that compose the strategy.
-     */
-    legs: Array<NewOrderMultilegRequest.Leg>;
-
-    /**
-     * Type of order (currently MARKET or LIMIT for multileg strategy submission)
-     */
-    order_type: OrdersAPI.RequestOrderType;
-
-    /**
-     * Time in force
-     */
-    time_in_force: OrdersAPI.RequestTimeInForce;
-
-    /**
-     * Optional client-provided unique ID (idempotency). Required to be unique per
-     * account.
-     */
-    id?: string | null;
-
-    /**
-     * Strategy price, required for LIMIT orders.
-     */
-    limit_price?: string | null;
-
-    /**
-     * Optional strategy-level quantity. Multiplies leg quantities. Defaults to 1.
-     */
-    quantity?: string;
-  }
-
-  export namespace NewOrderMultilegRequest {
-    /**
-     * A single leg in a multileg strategy request.
-     */
-    export interface Leg {
-      /**
-       * Ratio for the leg.
-       */
-      ratio: string;
-
-      /**
-       * Leg side (BUY or SELL).
-       */
-      side: OrdersAPI.Side;
-
-      /**
-       * Optional leg reference identifier.
-       */
-      id?: string | null;
-
-      /**
-       * Trading symbol (e.g. "AAPL" or OSI symbol for options)
-       */
-      instrument_id?: string | null;
-
-      /**
-       * Required. Open/close intent for this leg.
-       */
-      position_intent?: OrdersAPI.RequestPositionEffect | null;
-    }
-  }
+  orders: Array<OrderSubmissionRequest>;
 }
 
 export declare namespace Orders {
@@ -1784,6 +1720,8 @@ export declare namespace Orders {
     type ExecutionList as ExecutionList,
     type Fees as Fees,
     type InstrumentIDOrSymbol as InstrumentIDOrSymbol,
+    type NewOrderMultilegLegRequest as NewOrderMultilegLegRequest,
+    type NewOrderMultilegRequest as NewOrderMultilegRequest,
     type NewOrderRequest as NewOrderRequest,
     type Order as Order,
     type OrderLeg as OrderLeg,
@@ -1799,11 +1737,13 @@ export declare namespace Orders {
     type OrderPreviewPosition as OrderPreviewPosition,
     type OrderStatus as OrderStatus,
     type OrderStrategy as OrderStrategy,
+    type OrderSubmissionRequest as OrderSubmissionRequest,
     type OrderType as OrderType,
     type ReplaceOrderRequest as ReplaceOrderRequest,
     type RequestOrderType as RequestOrderType,
     type RequestPositionEffect as RequestPositionEffect,
     type RequestTimeInForce as RequestTimeInForce,
+    type SecurityIdentifier as SecurityIdentifier,
     type Side as Side,
     type TimeInForce as TimeInForce,
     type TrailingOffsetType as TrailingOffsetType,

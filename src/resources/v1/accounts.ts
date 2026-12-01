@@ -1,7 +1,6 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
-import * as AccountsAPI from './accounts';
 import * as Shared from '../shared';
 import * as V1API from './v1';
 import { APIPromise } from '../../core/api-promise';
@@ -873,6 +872,35 @@ export interface RiskSettings {
   max_notional?: string | null;
 }
 
+/**
+ * Changes to an account's risk settings. Omit a field to leave it unchanged.
+ */
+export interface RiskSettingsUpdate {
+  /**
+   * The margin multiplier of a Reg T margin account: `"1"` for cash only, `"4"` for
+   * full Reg T margin. Only a Reg T margin account may set it. `"4"` replaces a
+   * `"1"` the account chose, never a limit Clear Street set, so the response can
+   * give `"1"` after a request for `"4"`. It cannot be `null`.
+   */
+  margin_multiplier?: MarginMultiplier;
+
+  /**
+   * The maximum notional value available to the account: 0 or greater. `null` clears
+   * the limit.
+   */
+  max_notional?: string | null;
+}
+
+/**
+ * Request to update account settings
+ */
+export interface UpdateAccountSettingsRequest {
+  /**
+   * Risk settings for the account
+   */
+  risk?: RiskSettingsUpdate | null;
+}
+
 export interface AccountGetAccountBalancesResponse extends Shared.BaseResponse {
   /**
    * Represents the balance details for a trading account
@@ -995,28 +1023,7 @@ export interface AccountPatchAccountByIDParams {
   /**
    * Risk settings for the account
    */
-  risk?: AccountPatchAccountByIDParams.Risk | null;
-}
-
-export namespace AccountPatchAccountByIDParams {
-  /**
-   * Risk settings for the account
-   */
-  export interface Risk {
-    /**
-     * The margin multiplier of a Reg T margin account: `"1"` for cash only, `"4"` for
-     * full Reg T margin. Only a Reg T margin account may set it. `"4"` replaces a
-     * `"1"` the account chose, never a limit Clear Street set, so the response can
-     * give `"1"` after a request for `"4"`. It cannot be `null`.
-     */
-    margin_multiplier?: AccountsAPI.MarginMultiplier;
-
-    /**
-     * The maximum notional value available to the account: 0 or greater. `null` clears
-     * the limit.
-     */
-    max_notional?: string | null;
-  }
+  risk?: RiskSettingsUpdate | null;
 }
 
 export declare namespace Accounts {
@@ -1048,6 +1055,8 @@ export declare namespace Accounts {
     type PortfolioHistorySegment as PortfolioHistorySegment,
     type PredictionMarketBalances as PredictionMarketBalances,
     type RiskSettings as RiskSettings,
+    type RiskSettingsUpdate as RiskSettingsUpdate,
+    type UpdateAccountSettingsRequest as UpdateAccountSettingsRequest,
     type AccountGetAccountBalancesResponse as AccountGetAccountBalancesResponse,
     type AccountGetAccountByIDResponse as AccountGetAccountByIDResponse,
     type AccountGetAccountsResponse as AccountGetAccountsResponse,
