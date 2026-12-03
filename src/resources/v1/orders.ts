@@ -209,57 +209,59 @@ export class Orders extends APIResource {
 export type ContingentOrderResponse = Order | OcoResponse | OtoResponse;
 
 /**
- * Effective action inherited from the parent order, with a NO-relative fill price.
+ * Effective action inherited from the parent order, with a fill price for the
+ * displayed outcome. The NO fill price is the cached payout minus the YES fill
+ * price. The payout defaults to $1 when unavailable from the instrument cache.
  * This is the order's classification, not a per-fill open/close accounting
  * attribution.
  */
 export interface EventContractExecution {
   /**
-   * BUY or SELL of `contract_side`, inherited from the parent classification.
+   * BUY or SELL of `outcome_side`, inherited from the parent classification.
    */
   action: Side;
 
   /**
    * Contract the parent order's effective action buys or sells.
    */
-  contract_side: EventContractSide;
+  outcome_side: EventContractSide;
 
   /**
-   * Contract payout minus the existing YES fill price. Omitted when payout data is
-   * unavailable. When a null/undefined value is observed, it indicates that there is
-   * no available data.
+   * Fill price for `outcome_side`. When a null/undefined value is observed, it
+   * indicates that there is no available data.
    */
-  no_price?: string | null;
+  price?: string | null;
 }
 
 /**
- * Effective action from the recorded order classification, with NO-relative
- * prices. Existing top-level side and prices retain their YES-based meaning.
+ * Effective action from the recorded order classification, with prices for the
+ * displayed outcome. NO prices are the cached payout minus the corresponding YES
+ * price. The payout defaults to $1 when unavailable from the instrument cache.
+ * Existing top-level side and prices retain their YES-based meaning.
  */
 export interface EventContractOrder {
   /**
-   * BUY or SELL of `contract_side`, recorded when the order was classified.
+   * BUY or SELL of `outcome_side` based on the order's recorded classification. The
+   * label can change if the engine reclassifies a queued order at release.
    */
   action: Side;
 
   /**
    * Contract the effective action buys or sells.
    */
-  contract_side: EventContractSide;
+  outcome_side: EventContractSide;
 
   /**
-   * Contract payout minus the existing YES average fill price. Omitted before any
-   * fill or when payout data is unavailable. When a null/undefined value is
-   * observed, it indicates that there is no available data.
+   * Average fill price for `outcome_side`. Omitted before the first fill. When a
+   * null/undefined value is observed, it indicates that there is no available data.
    */
-  no_average_fill_price?: string | null;
+  average_fill_price?: string | null;
 
   /**
-   * Contract payout minus the existing YES limit price. Omitted for market orders or
-   * when payout data is unavailable. When a null/undefined value is observed, it
-   * indicates that there is no available data.
+   * Limit price for `outcome_side`. Omitted if there is no limit price. When a
+   * null/undefined value is observed, it indicates that there is no available data.
    */
-  no_limit_price?: string | null;
+  limit_price?: string | null;
 }
 
 /**
@@ -298,11 +300,13 @@ export interface Execution {
   transaction_time: string;
 
   /**
-   * Effective action inherited from the parent order, with a NO-relative fill price.
+   * Effective action inherited from the parent order, with a fill price for the
+   * displayed outcome. The NO fill price is the cached payout minus the YES fill
+   * price. The payout defaults to $1 when unavailable from the instrument cache.
    * This is the order's classification, not a per-fill open/close accounting
    * attribution.
    */
-  event_contract?: EventContractExecution;
+  event_contract_view?: EventContractExecution;
 
   /**
    * Fees charged to the account, broken out by kind.
@@ -749,10 +753,12 @@ export interface Order {
   details?: Array<string>;
 
   /**
-   * Effective action from the recorded order classification, with NO-relative
-   * prices. Existing top-level side and prices retain their YES-based meaning.
+   * Effective action from the recorded order classification, with prices for the
+   * displayed outcome. NO prices are the cached payout minus the corresponding YES
+   * price. The payout defaults to $1 when unavailable from the instrument cache.
+   * Existing top-level side and prices retain their YES-based meaning.
    */
-  event_contract?: EventContractOrder;
+  event_contract_view?: EventContractOrder;
 
   /**
    * Timestamp when the order will expire (UTC). Present when time_in_force is
