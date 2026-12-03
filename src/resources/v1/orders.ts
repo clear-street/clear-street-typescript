@@ -204,6 +204,11 @@ export class Orders extends APIResource {
 }
 
 /**
+ * A submitted order, as returned in response to an order request.
+ */
+export type ContingentOrderResponse = Order | OcoResponse | OtoResponse;
+
+/**
  * Effective action inherited from the parent order, with a NO-relative fill price.
  * This is the order's classification, not a per-fill open/close accounting
  * attribution.
@@ -519,6 +524,32 @@ export interface NewOrderMultilegRequest {
 }
 
 /**
+ * One-cancels-other (OCO) order: filling any order cancels the others.
+ */
+export interface NewOrderOcoRequest {
+  /**
+   * The linked orders.
+   */
+  oco: Array<OrderSubmissionRequest>;
+}
+
+/**
+ * One-triggers-other (OTO) order: the triggered order is submitted once the
+ * triggering order fills.
+ */
+export interface NewOrderOtoRequest {
+  /**
+   * The order submitted when the triggering order fills.
+   */
+  triggered: OrderSubmissionRequest;
+
+  /**
+   * The order that, once filled, triggers the second order.
+   */
+  triggering: OrderSubmissionRequest;
+}
+
+/**
  * Request to submit a new order
  */
 export interface NewOrderRequest {
@@ -616,6 +647,16 @@ export interface NewOrderRequest {
 }
 
 /**
+ * One-cancels-other (OCO) order response.
+ */
+export interface OcoResponse {
+  /**
+   * The linked orders.
+   */
+  oco: Array<ContingentOrderResponse>;
+}
+
+/**
  * A trading order with its current state and execution details.
  *
  * This is the unified API representation of an order across its lifecycle,
@@ -696,6 +737,11 @@ export interface Order {
    * available data.
    */
   average_fill_price?: string | null;
+
+  /**
+   * A submitted order, as returned in response to an order request.
+   */
+  contingent_order?: ContingentOrderResponse;
 
   /**
    * Contains execution, rejection or cancellation details, if any
@@ -1292,7 +1338,11 @@ export namespace OrderStrategy {
 /**
  * Request to submit an order.
  */
-export type OrderSubmissionRequest = NewOrderMultilegRequest | NewOrderRequest;
+export type OrderSubmissionRequest =
+  | NewOrderMultilegRequest
+  | NewOrderRequest
+  | NewOrderOtoRequest
+  | NewOrderOcoRequest;
 
 /**
  * Order type
@@ -1305,6 +1355,21 @@ export type OrderType =
   | 'TRAILING_STOP'
   | 'TRAILING_STOP_LIMIT'
   | 'OTHER';
+
+/**
+ * One-triggers-other (OTO) order response.
+ */
+export interface OtoResponse {
+  /**
+   * The order submitted when the triggering order fills.
+   */
+  triggered: ContingentOrderResponse;
+
+  /**
+   * The order that, once filled, triggers the second order.
+   */
+  triggering: ContingentOrderResponse;
+}
 
 /**
  * Request to replace (modify) an existing order
@@ -1712,6 +1777,7 @@ export interface OrderSubmitOrdersParams {
 
 export declare namespace Orders {
   export {
+    type ContingentOrderResponse as ContingentOrderResponse,
     type EventContractExecution as EventContractExecution,
     type EventContractOrder as EventContractOrder,
     type EventContractSide as EventContractSide,
@@ -1722,7 +1788,10 @@ export declare namespace Orders {
     type InstrumentIDOrSymbol as InstrumentIDOrSymbol,
     type NewOrderMultilegLegRequest as NewOrderMultilegLegRequest,
     type NewOrderMultilegRequest as NewOrderMultilegRequest,
+    type NewOrderOcoRequest as NewOrderOcoRequest,
+    type NewOrderOtoRequest as NewOrderOtoRequest,
     type NewOrderRequest as NewOrderRequest,
+    type OcoResponse as OcoResponse,
     type Order as Order,
     type OrderLeg as OrderLeg,
     type OrderList as OrderList,
@@ -1739,6 +1808,7 @@ export declare namespace Orders {
     type OrderStrategy as OrderStrategy,
     type OrderSubmissionRequest as OrderSubmissionRequest,
     type OrderType as OrderType,
+    type OtoResponse as OtoResponse,
     type ReplaceOrderRequest as ReplaceOrderRequest,
     type RequestOrderType as RequestOrderType,
     type RequestPositionEffect as RequestPositionEffect,

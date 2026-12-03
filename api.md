@@ -409,6 +409,7 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/v1/orders.ts">ContingentOrderResponse</a></code>
 - <code><a href="./src/resources/v1/orders.ts">EventContractExecution</a></code>
 - <code><a href="./src/resources/v1/orders.ts">EventContractOrder</a></code>
 - <code><a href="./src/resources/v1/orders.ts">EventContractSide</a></code>
@@ -419,7 +420,10 @@ Types:
 - <code><a href="./src/resources/v1/orders.ts">InstrumentIDOrSymbol</a></code>
 - <code><a href="./src/resources/v1/orders.ts">NewOrderMultilegLegRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">NewOrderMultilegRequest</a></code>
+- <code><a href="./src/resources/v1/orders.ts">NewOrderOcoRequest</a></code>
+- <code><a href="./src/resources/v1/orders.ts">NewOrderOtoRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">NewOrderRequest</a></code>
+- <code><a href="./src/resources/v1/orders.ts">OcoResponse</a></code>
 - <code><a href="./src/resources/v1/orders.ts">Order</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderLeg</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderList</a></code>
@@ -436,6 +440,7 @@ Types:
 - <code><a href="./src/resources/v1/orders.ts">OrderStrategy</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderSubmissionRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">OrderType</a></code>
+- <code><a href="./src/resources/v1/orders.ts">OtoResponse</a></code>
 - <code><a href="./src/resources/v1/orders.ts">ReplaceOrderRequest</a></code>
 - <code><a href="./src/resources/v1/orders.ts">RequestOrderType</a></code>
 - <code><a href="./src/resources/v1/orders.ts">RequestPositionEffect</a></code>

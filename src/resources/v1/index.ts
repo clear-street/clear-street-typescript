@@ -215,6 +215,7 @@ export {
 } from './omni-feed';
 export {
   Orders,
+  type ContingentOrderResponse,
   type EventContractExecution,
   type EventContractOrder,
   type EventContractSide,
@@ -225,7 +226,10 @@ export {
   type InstrumentIDOrSymbol,
   type NewOrderMultilegLegRequest,
   type NewOrderMultilegRequest,
+  type NewOrderOcoRequest,
+  type NewOrderOtoRequest,
   type NewOrderRequest,
+  type OcoResponse,
   type Order,
   type OrderLeg,
   type OrderList,
@@ -242,6 +246,7 @@ export {
   type OrderStrategy,
   type OrderSubmissionRequest,
   type OrderType,
+  type OtoResponse,
   type ReplaceOrderRequest,
   type RequestOrderType,
   type RequestPositionEffect,

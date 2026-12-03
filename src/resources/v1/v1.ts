@@ -144,6 +144,7 @@ import {
 } from './omni-feed';
 import * as OrdersAPI from './orders';
 import {
+  ContingentOrderResponse,
   EventContractExecution,
   EventContractOrder,
   EventContractSide,
@@ -154,7 +155,10 @@ import {
   InstrumentIDOrSymbol,
   NewOrderMultilegLegRequest,
   NewOrderMultilegRequest,
+  NewOrderOcoRequest,
+  NewOrderOtoRequest,
   NewOrderRequest,
+  OcoResponse,
   Order,
   OrderCancelAllOpenOrdersParams,
   OrderCancelAllOpenOrdersResponse,
@@ -188,6 +192,7 @@ import {
   OrderSubmitOrdersResponse,
   OrderType,
   Orders,
+  OtoResponse,
   ReplaceOrderRequest,
   RequestOrderType,
   RequestPositionEffect,
@@ -675,6 +680,7 @@ export declare namespace V1 {
 
   export {
     Orders as Orders,
+    type ContingentOrderResponse as ContingentOrderResponse,
     type EventContractExecution as EventContractExecution,
     type EventContractOrder as EventContractOrder,
     type EventContractSide as EventContractSide,
@@ -685,7 +691,10 @@ export declare namespace V1 {
     type InstrumentIDOrSymbol as InstrumentIDOrSymbol,
     type NewOrderMultilegLegRequest as NewOrderMultilegLegRequest,
     type NewOrderMultilegRequest as NewOrderMultilegRequest,
+    type NewOrderOcoRequest as NewOrderOcoRequest,
+    type NewOrderOtoRequest as NewOrderOtoRequest,
     type NewOrderRequest as NewOrderRequest,
+    type OcoResponse as OcoResponse,
     type Order as Order,
     type OrderLeg as OrderLeg,
     type OrderList as OrderList,
@@ -702,6 +711,7 @@ export declare namespace V1 {
     type OrderStrategy as OrderStrategy,
     type OrderSubmissionRequest as OrderSubmissionRequest,
     type OrderType as OrderType,
+    type OtoResponse as OtoResponse,
     type ReplaceOrderRequest as ReplaceOrderRequest,
     type RequestOrderType as RequestOrderType,
     type RequestPositionEffect as RequestPositionEffect,
