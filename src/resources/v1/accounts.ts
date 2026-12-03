@@ -735,11 +735,6 @@ export interface NonTradeActivity {
   effective_date: string;
 
   /**
-   * The security type.
-   */
-  instrument_type: V1API.SecurityType;
-
-  /**
    * Memo
    */
   memo: string;
@@ -766,6 +761,12 @@ export interface NonTradeActivity {
    * instrument.
    */
   instrument_id?: string | null;
+
+  /**
+   * The security type. Omitted when the activity has no single resolvable
+   * instrument.
+   */
+  instrument_type?: V1API.SecurityType | null;
 
   /**
    * Reference ID for the activity, in ULID format. Present only on records where
