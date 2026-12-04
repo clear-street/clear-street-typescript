@@ -109,8 +109,7 @@ export class Instruments extends APIResource {
    *
    * With `include_settled=true`, settled and expired events are listed too: every
    * market counts as listable for `categories`, `title`, `open_at.*`, `close_at.*`,
-   * `search`, and `sort_by`. Such a request that takes longer than 30 seconds fails
-   * with `504`; narrow `search` or the filters and try again.
+   * `search`, and `sort_by`.
    *
    * `statuses` keeps events in any listed lifecycle state, judged over all of an
    * event's markets, not only listable ones: `ACTIVE` events have an open market,
@@ -120,7 +119,10 @@ export class Instruments extends APIResource {
    * with none recognized returns no events. Listing `UPCOMING` or `SETTLED` reads
    * every market, as `include_settled=true` does: `title`, `categories`, the open
    * and close times, and the other filters then count paused and settled markets
-   * too. A request listing `SETTLED` also has the 30 second limit.
+   * too.
+   *
+   * Every listing has a 10 second limit and fails with `504` past it; narrow
+   * `search` or the filters and try again.
    *
    * `open_at.*` and `close_at.*` bound an event's open and close time, which are the
    * earliest across its listable markets, and `sort_by` uses the same times.
@@ -1190,9 +1192,7 @@ export interface InstrumentGetPredictionEventsParams {
   /**
    * Also list settled and expired events, not only events with a listable market.
    * Every market then counts as listable for the other filters, `title`,
-   * `categories`, and the open and close times. Default false. A request that takes
-   * longer than 30 seconds fails with `504`; narrow `search` or the filters and try
-   * again.
+   * `categories`, and the open and close times. Default false.
    */
   include_settled?: boolean;
 
@@ -1248,8 +1248,7 @@ export interface InstrumentGetPredictionEventsParams {
    * `UPCOMING` (every market opens in the future), `SETTLED` (every market is
    * settled). Keeps events matching any listed status, judged over all of an event's
    * markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as
-   * `include_settled` does. A request listing `SETTLED` that takes longer than 30
-   * seconds fails with `504`. Unrecognized values are ignored.
+   * `include_settled` does. Unrecognized values are ignored.
    */
   statuses?: string;
 }
