@@ -287,6 +287,7 @@ Types:
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">SuggestedActionsPayload</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">UiNode</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">UiPayload</a></code>
+- <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">UiStatus</a></code>
 
 ### Entitlements
 

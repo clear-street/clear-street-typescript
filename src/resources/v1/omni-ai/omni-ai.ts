@@ -269,6 +269,10 @@ export interface ContentPartThinkingPayload {
 export interface ContentPartUiPayload {
   /**
    * Model-composed UI, built only from Omni's built-in component catalog.
+   *
+   * Omni composes a UI in the background after the response is saved, so a UI can be
+   * `pending` when you first read the message. Read the message again until no `ui`
+   * part is `pending`.
    */
   payload: UiPayload;
 }
@@ -745,18 +749,36 @@ export interface UiNode {
 
 /**
  * Model-composed UI, built only from Omni's built-in component catalog.
+ *
+ * Omni composes a UI in the background after the response is saved, so a UI can be
+ * `pending` when you first read the message. Read the message again until no `ui`
+ * part is `pending`.
  */
 export interface UiPayload {
   /**
-   * Root of the component tree.
+   * Whether the UI is still composing, composed, or could not be composed.
    */
-  root: UiNode;
+  status: UiStatus;
 
   /**
    * Stable identifier of this UI within the message.
    */
   ui_id: string;
+
+  /**
+   * Root of the component tree. Present only when `status` is `ready`.
+   */
+  root?: UiNode | null;
 }
+
+/**
+ * Where a model-composed UI stands.
+ *
+ * `pending`: Omni is still composing the UI; it has no `root` yet. `ready`: the UI
+ * is composed and has a `root`. `failed`: Omni could not compose the UI; it has no
+ * `root` and never will, so do not wait for it. `ready` and `failed` are final.
+ */
+export type UiStatus = 'pending' | 'ready' | 'failed';
 
 OmniAI.Entitlements = Entitlements;
 OmniAI.Messages = Messages;
@@ -796,6 +818,7 @@ export declare namespace OmniAI {
     type SuggestedActionsPayload as SuggestedActionsPayload,
     type UiNode as UiNode,
     type UiPayload as UiPayload,
+    type UiStatus as UiStatus,
   };
 
   export {

@@ -198,6 +198,7 @@ export {
   type SuggestedActionsPayload,
   type UiNode,
   type UiPayload,
+  type UiStatus,
 } from './omni-ai/index';
 export {
   OmniFeed,

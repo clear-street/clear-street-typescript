@@ -375,6 +375,7 @@ import {
   SuggestedActionsPayload,
   UiNode,
   UiPayload,
+  UiStatus,
 } from './omni-ai/omni-ai';
 import * as PrivateMarketsAPI from './private-markets/private-markets';
 import {
@@ -661,6 +662,7 @@ export declare namespace V1 {
     type SuggestedActionsPayload as SuggestedActionsPayload,
     type UiNode as UiNode,
     type UiPayload as UiPayload,
+    type UiStatus as UiStatus,
   };
 
   export {
