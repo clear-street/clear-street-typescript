@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.144.0](https://github.com/clear-street/clear-street-typescript/compare/v0.143.0...v0.144.0) (2026-12-08)
+
+
+### Features
+
+* **api:** api update ([8b37850](https://github.com/clear-street/clear-street-typescript/commit/8b3785013692e32e8f790faa5a76ddbb55b767d1))
+
 ## [0.143.0](https://github.com/clear-street/clear-street-typescript/compare/v0.142.0...v0.143.0) (2026-12-07)
 
 
