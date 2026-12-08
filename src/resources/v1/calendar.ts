@@ -189,7 +189,8 @@ export interface MarketHoursDetail {
   market_name: string;
 
   /**
-   * Next trading day's session schedules (without time_until fields)
+   * Next trading day's session schedules, with time_until fields when `date` is
+   * today
    */
   next_sessions: TradingSessions;
 
@@ -214,7 +215,7 @@ export type MarketHoursDetailList = Array<MarketHoursDetail>;
 /**
  * Session type for market hours
  */
-export type MarketSessionType = 'overnight' | 'pre_market' | 'regular' | 'after_hours';
+export type MarketSessionType = 'overnight' | 'pre_market' | 'regular' | 'after_hours' | 'weekend';
 
 /**
  * Market status information
@@ -235,6 +236,26 @@ export interface MarketStatus {
    * value is observed, it indicates it does not apply.
    */
   current_session?: MarketSessionType | null;
+
+  /**
+   * Schedule of `current_session`, wherever it falls in `today_sessions` or
+   * `next_sessions`. Null if the market is closed or `date` is not today. When a
+   * null/undefined value is observed, it indicates it does not apply.
+   */
+  current_session_window?: SessionSchedule | null;
+
+  /**
+   * The next session to open. Null if `date` is not today. When a null/undefined
+   * value is observed, it indicates it does not apply.
+   */
+  next_session?: MarketSessionType | null;
+
+  /**
+   * Schedule of `next_session`, wherever it falls in `today_sessions` or
+   * `next_sessions`. Null if `date` is not today. When a null/undefined value is
+   * observed, it indicates it does not apply.
+   */
+  next_session_window?: SessionSchedule | null;
 }
 
 /**
@@ -304,6 +325,13 @@ export interface TradingSessions {
    * value is observed, it indicates it does not apply.
    */
   regular?: SessionSchedule | null;
+
+  /**
+   * Weekend session schedule, present only for the first trading day after a
+   * weekend; null otherwise When a null/undefined value is observed, it indicates it
+   * does not apply.
+   */
+  weekend?: SessionSchedule | null;
 }
 
 export interface CalendarGetClockResponse extends Shared.BaseResponse {
