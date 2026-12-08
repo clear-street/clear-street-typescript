@@ -1050,7 +1050,8 @@ export interface OrderPreview {
  */
 export interface OrderPreviewAmount {
   /**
-   * Total cash impact of the order before estimated fees and commissions.
+   * Total cash impact of the order before estimated fees and commissions. For a
+   * sale, what its fills receive.
    */
   gross_amount: string;
 
