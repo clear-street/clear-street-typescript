@@ -818,6 +818,15 @@ export interface Order {
   limit_price?: string | null;
 
   /**
+   * Whether the order opens or closes a position, as determined when the order was
+   * accepted. A `SELL` that opens a position is a short sale; a `BUY` that closes
+   * one covers a short. `null` for a multileg order, whose legs report their own
+   * `position_effect`. When a null/undefined value is observed, it indicates it does
+   * not apply.
+   */
+  position_effect?: RequestPositionEffect | null;
+
+  /**
    * Scheduled release time for orders awaiting release. When a null/undefined value
    * is observed, it indicates it does not apply.
    */
