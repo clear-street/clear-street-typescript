@@ -130,6 +130,7 @@ describe('resource instruments', () => {
           include_markets: true,
           include_settled: true,
           market_ids: 'market_ids',
+          min_volume_24h: 'min_volume_24h',
           open_at: {
             gt: 'gt',
             gte: 'gte',
@@ -167,8 +168,11 @@ describe('resource instruments', () => {
         {
           event_code: 'event_code',
           market_ids: 'market_ids',
+          min_volume_24h: 'min_volume_24h',
           page_size: 1,
           page_token: 'U3RhaW5sZXNzIHJvY2tz',
+          sort_by: 'VOLUME',
+          sort_direction: 'ASC',
           statuses: 'statuses',
         },
         { path: '/_stainless_unknown_path' },

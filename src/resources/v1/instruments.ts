@@ -157,15 +157,22 @@ export class Instruments extends APIResource {
    * > **Alpha** — this endpoint is experimental and may change or be removed at any
    * > time.
    *
-   * Looks up prediction markets in any status, by `market_ids` (1-100 market ids or
-   * tickers) or by `event_code`. Exactly one of the two is required. Markets are
-   * ordered by symbol.
+   * Looks up prediction markets by `market_ids` (1-100 market ids or tickers, in any
+   * status) or by `event_code`. The two are mutually exclusive. With neither, lists
+   * the listable markets, `OPEN` by default and `UNOPENED` on request. Markets are
+   * ordered by symbol unless `sort_by` is set.
    *
    * `statuses` keeps markets in any listed status. It defaults to `OPEN` with
-   * `event_code` and to every status with `market_ids`.
+   * `event_code` or no selector, and to every status with `market_ids`. With no
+   * selector only `OPEN` and `UNOPENED` are accepted.
    *
-   * With `event_code`, pages carry no totals: follow `next_page_token` until it is
-   * absent. `market_ids` lookups are not paginated and ignore page parameters.
+   * `sort_by` orders by lifetime volume, 24 hour volume, or the 24 hour price move,
+   * and `min_volume_24h` keeps markets with at least that 24 hour volume. Neither
+   * combines with `market_ids`. Each market carries its stored `volume`,
+   * `volume_24h`, `last_price` and `previous_price` when known.
+   *
+   * Without `market_ids`, pages carry no totals: follow `next_page_token` until it
+   * is absent. `market_ids` lookups are not paginated and ignore page parameters.
    *
    * With `market_ids`, ids that match no market are reported: `207` with the markets
    * found and the missing ids in `error.details`, or `404` when none matched. A
@@ -756,6 +763,18 @@ export interface PredictionEvent {
    * The question of the event's first listable market, by symbol.
    */
   title?: string | null;
+
+  /**
+   * Contracts traded over the lifetime of the event's markets in the listing,
+   * summed. Absent when no market has a stored value.
+   */
+  volume?: string | null;
+
+  /**
+   * Contracts traded in the last 24 hours across the event's markets in the listing,
+   * summed. Absent when no market has a stored value.
+   */
+  volume_24h?: string | null;
 }
 
 /**
@@ -848,6 +867,12 @@ export interface PredictionMarket {
   full_title?: string | null;
 
   /**
+   * Last traded price of the YES side, in dollars per contract. `0` when the market
+   * has never traded. Absent when no value is stored.
+   */
+  last_price?: string | null;
+
+  /**
    * When trading opens.
    */
   open_at?: string | null;
@@ -862,6 +887,12 @@ export interface PredictionMarket {
    * The question the market resolves.
    */
   predicate?: string | null;
+
+  /**
+   * Price of the YES side a day ago, in dollars per contract. Absent when no value
+   * is stored.
+   */
+  previous_price?: string | null;
 
   /**
    * Primary rules of the market.
@@ -880,9 +911,25 @@ export interface PredictionMarket {
   settlement_price?: string | null;
 
   /**
+   * When the volume and price values were last refreshed. Absent when the market has
+   * no stored values.
+   */
+  stats_updated_at?: string | null;
+
+  /**
    * Short title of the market, for example the name of the candidate.
    */
   title?: string | null;
+
+  /**
+   * Contracts traded over the market's lifetime. Absent when no value is stored.
+   */
+  volume?: string | null;
+
+  /**
+   * Contracts traded in the last 24 hours. Absent when no value is stored.
+   */
+  volume_24h?: string | null;
 }
 
 /**
@@ -931,6 +978,12 @@ export interface PredictionMarketSummary {
   close_at?: string | null;
 
   /**
+   * Last traded price of the YES side, in dollars per contract. `0` when the market
+   * has never traded. Absent when no value is stored.
+   */
+  last_price?: string | null;
+
+  /**
    * When trading opens.
    */
   open_at?: string | null;
@@ -942,15 +995,37 @@ export interface PredictionMarketSummary {
   outcome?: PredictionMarketOutcome | null;
 
   /**
+   * Price of the YES side a day ago, in dollars per contract. Absent when no value
+   * is stored.
+   */
+  previous_price?: string | null;
+
+  /**
    * Settlement value of the YES side, in dollars per contract. Set only when
    * `status` is `SETTLED`, and absent otherwise.
    */
   settlement_price?: string | null;
 
   /**
+   * When the volume and price values were last refreshed. Absent when the market has
+   * no stored values.
+   */
+  stats_updated_at?: string | null;
+
+  /**
    * Short title of the market, for example the name of the candidate.
    */
   title?: string | null;
+
+  /**
+   * Contracts traded over the market's lifetime. Absent when no value is stored.
+   */
+  volume?: string | null;
+
+  /**
+   * Contracts traded in the last 24 hours. Absent when no value is stored.
+   */
+  volume_24h?: string | null;
 }
 
 /**
@@ -1203,6 +1278,13 @@ export interface InstrumentGetPredictionEventsParams {
    */
   market_ids?: string;
 
+  /**
+   * Keeps events whose markets in the listing traded at least this many contracts in
+   * the last 24 hours, summed. Events with no stored volume are dropped. Must not be
+   * negative.
+   */
+  min_volume_24h?: string;
+
   open_at?: InstrumentGetPredictionEventsParams.OpenAt;
 
   /**
@@ -1233,10 +1315,11 @@ export interface InstrumentGetPredictionEventsParams {
   series_codes?: string;
 
   /**
-   * Sort key. Defaults to relevance when `search` is set, else the event code. Ties
+   * Sort key. Defaults to relevance when `search` is set, else the event code.
+   * Events with no value for a volume or move key come last in both directions. Ties
    * break on event code ascending.
    */
-  sort_by?: 'OPEN_AT' | 'CLOSE_AT';
+  sort_by?: 'OPEN_AT' | 'CLOSE_AT' | 'VOLUME' | 'VOLUME_24H' | 'PRICE_MOVE_24H';
 
   /**
    * Sort direction. Defaults to ascending. Ignored when sorting by relevance.
@@ -1338,15 +1421,22 @@ export namespace InstrumentGetPredictionEventsParams {
 export interface InstrumentGetPredictionMarketsParams {
   /**
    * Event code; returns the markets of the event. Mutually exclusive with
-   * `market_ids`.
+   * `market_ids`. With neither, returns every listable market.
    */
   event_code?: string;
 
   /**
    * Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually
-   * exclusive with `event_code`.
+   * exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction`
+   * or `min_volume_24h`.
    */
   market_ids?: string;
+
+  /**
+   * Keeps markets traded at least this many contracts in the last 24 hours. Markets
+   * with no stored volume are dropped. Must not be negative.
+   */
+  min_volume_24h?: string;
 
   /**
    * The number of items to return per page. Only used when page_token is not
@@ -1362,9 +1452,22 @@ export interface InstrumentGetPredictionMarketsParams {
   page_token?: string;
 
   /**
+   * Sort key. Defaults to the market ticker. Markets with no value for the key come
+   * last in both directions. Ties break on market ticker ascending. Not combinable
+   * with `market_ids`.
+   */
+  sort_by?: 'VOLUME' | 'VOLUME_24H' | 'PRICE_MOVE_24H';
+
+  /**
+   * Sort direction. Defaults to ascending.
+   */
+  sort_direction?: 'ASC' | 'DESC';
+
+  /**
    * Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
-   * `SETTLED`. Defaults to `OPEN` with `event_code` and to every status with
-   * `market_ids`. Unrecognized values are ignored.
+   * `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
+   * status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
+   * accepted. Unrecognized values are ignored.
    */
   statuses?: string;
 }
