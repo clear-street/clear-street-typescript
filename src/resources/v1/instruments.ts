@@ -113,19 +113,21 @@ export class Instruments extends APIResource {
    *
    * `statuses` keeps events in any listed lifecycle state, judged over all of an
    * event's markets, not only listable ones: `ACTIVE` events have an open market,
-   * `UPCOMING` events have only markets that open in the future, and `SETTLED`
-   * events have only settled markets. Events in none of those states, such as events
-   * awaiting settlement, match no value. Unrecognized values are ignored; a list
-   * with none recognized returns no events. Listing `UPCOMING` or `SETTLED` reads
-   * every market, as `include_settled=true` does: `title`, `categories`, the open
-   * and close times, and the other filters then count paused and settled markets
-   * too.
+   * `UPCOMING` events have only markets that open in the future and not only settled
+   * ones, and `SETTLED` events have only settled markets. Each event's `status` is
+   * the value that keeps it. Events in none of those states, such as events awaiting
+   * settlement, match no value and have no `status`. Unrecognized values are
+   * ignored; a list with none recognized returns no events. Listing `UPCOMING` or
+   * `SETTLED` reads every market, as `include_settled=true` does: `title`,
+   * `categories`, the open and close times, and the other filters then count paused
+   * and settled markets too.
    *
    * Every listing has a 10 second limit and fails with `504` past it; narrow
    * `search` or the filters and try again.
    *
-   * `open_at.*` and `close_at.*` bound an event's open and close time, which are the
-   * earliest across its listable markets, and `sort_by` uses the same times.
+   * An event's `open_at` is the earliest open time and its `close_at` the latest
+   * close time across its listable markets. `open_at.*`, `close_at.*` and `sort_by`
+   * use the same times.
    *
    * An event's `title` is the question of its first listable market by symbol, and
    * its `categories` are those of its listable markets.
@@ -754,10 +756,28 @@ export interface PredictionEvent {
   code: string;
 
   /**
+   * Latest close time of the event's listable markets, the time `close_at.*` and
+   * `sort_by=close_at` use. Absent when none has one.
+   */
+  close_at?: string | null;
+
+  /**
    * Every market of the event in any status, ordered by symbol. Present only when
    * `include_markets` is `true`.
    */
   markets?: Array<PredictionMarketSummary> | null;
+
+  /**
+   * Earliest open time of the event's listable markets, the time `open_at.*` and
+   * `sort_by=open_at` use. Absent when none has one.
+   */
+  open_at?: string | null;
+
+  /**
+   * The lifecycle `statuses` keeps the event under, judged over all of its markets.
+   * Absent when no value keeps it, such as for an event awaiting settlement.
+   */
+  status?: PredictionEventStatus | null;
 
   /**
    * The question of the event's first listable market, by symbol.
@@ -776,6 +796,11 @@ export interface PredictionEvent {
    */
   volume_24h?: string | null;
 }
+
+/**
+ * Lifecycle of a prediction event, classified over all of its markets.
+ */
+export type PredictionEventStatus = 'ACTIVE' | 'UPCOMING' | 'SETTLED';
 
 /**
  * Prediction market events with at least one market that can currently be listed.
@@ -1328,10 +1353,11 @@ export interface InstrumentGetPredictionEventsParams {
 
   /**
    * Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open),
-   * `UPCOMING` (every market opens in the future), `SETTLED` (every market is
-   * settled). Keeps events matching any listed status, judged over all of an event's
-   * markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as
-   * `include_settled` does. Unrecognized values are ignored.
+   * `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every
+   * market is settled). Keeps events matching any listed status, judged over all of
+   * an event's markets; an event's `status` is the value it matches. Listing
+   * `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
+   * does. Unrecognized values are ignored.
    */
   statuses?: string;
 }
@@ -1555,6 +1581,7 @@ export declare namespace Instruments {
     type OptionsContractList as OptionsContractList,
     type PredictionCategories as PredictionCategories,
     type PredictionEvent as PredictionEvent,
+    type PredictionEventStatus as PredictionEventStatus,
     type PredictionEvents as PredictionEvents,
     type PredictionMarket as PredictionMarket,
     type PredictionMarketOutcome as PredictionMarketOutcome,

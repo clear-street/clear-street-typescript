@@ -123,6 +123,7 @@ export {
   type OptionsContractList,
   type PredictionCategories,
   type PredictionEvent,
+  type PredictionEventStatus,
   type PredictionEvents,
   type PredictionMarket,
   type PredictionMarketOutcome,

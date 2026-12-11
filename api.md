@@ -200,6 +200,7 @@ Types:
 - <code><a href="./src/resources/v1/instruments.ts">OptionsContractList</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionCategories</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionEvent</a></code>
+- <code><a href="./src/resources/v1/instruments.ts">PredictionEventStatus</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionEvents</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionMarket</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionMarketOutcome</a></code>
