@@ -129,7 +129,9 @@ describe('resource instruments', () => {
           },
           include_markets: true,
           include_settled: true,
+          leagues: 'leagues',
           market_ids: 'market_ids',
+          market_types: 'market_types',
           min_volume_24h: 'min_volume_24h',
           open_at: {
             gt: 'gt',
@@ -144,6 +146,7 @@ describe('resource instruments', () => {
           sort_by: 'OPEN_AT',
           sort_direction: 'ASC',
           statuses: 'statuses',
+          tags: 'tags',
         },
         { path: '/_stainless_unknown_path' },
       ),

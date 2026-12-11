@@ -98,6 +98,11 @@ export class Instruments extends APIResource {
    * Events are ordered by code unless `sort_by` names another key or `search` is
    * set; ties break on code ascending. `series_codes` and `categories` keep events
    * of those series or with a listable market in those categories, ignoring case.
+   * `tags` keeps events with any listed tag, ignoring case. `leagues` keeps events
+   * of any listed league, and `market_types` keeps events with any listed market
+   * type, both ignoring case. A market type that ends in `s` also matches without
+   * it, so `Games` matches the market type `Game`. An event without a league or a
+   * market type matches no value.
    *
    * `search` keeps events whose code, series code, or a market's question or title
    * contains every word of the text. Words match by prefix and English stem,
@@ -130,7 +135,10 @@ export class Instruments extends APIResource {
    * use the same times.
    *
    * An event's `title` is the question of its first listable market by symbol, and
-   * its `categories` are those of its listable markets.
+   * its `categories` are those of its listable markets. Its `tags` are those of its
+   * series, so every event of a series has the same tags. Its `league` and its
+   * `market_type`, such as `Game` or `Future`, are set per event, so two events of
+   * one series can differ.
    *
    * With `include_markets=true`, each event carries `markets`: a summary of every
    * market of the event, ordered by symbol, in any status. This includes paused
@@ -756,10 +764,28 @@ export interface PredictionEvent {
   code: string;
 
   /**
+   * Tags of the event's series, as the venue spells them. They are finer-grained
+   * than `categories`. Empty when the series has none.
+   */
+  tags: Array<string>;
+
+  /**
    * Latest close time of the event's listable markets, the time `close_at.*` and
    * `sort_by=close_at` use. Absent when none has one.
    */
   close_at?: string | null;
+
+  /**
+   * The league the event is part of. Absent when the event has none.
+   */
+  league?: string | null;
+
+  /**
+   * The event's market type, such as `Game` or `Future`. It can be the singular of
+   * the `market_types` value that matched it: `Game` for `Games`. Absent when the
+   * event has none.
+   */
+  market_type?: string | null;
 
   /**
    * Every market of the event in any status, ordered by symbol. Present only when
@@ -1297,11 +1323,23 @@ export interface InstrumentGetPredictionEventsParams {
   include_settled?: boolean;
 
   /**
+   * Comma-separated leagues. Keeps events of any of them, ignoring case.
+   */
+  leagues?: string;
+
+  /**
    * Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
    * markets, in any status; the other filters still apply. Ids that match no market
    * are reported: `207`, or `404` when none match.
    */
   market_ids?: string;
+
+  /**
+   * Comma-separated market types, such as `Games` or `Futures`. Keeps events with
+   * any of them, ignoring case. A value that ends in `s` also matches without it:
+   * `Games` matches the market type `Game`.
+   */
+  market_types?: string;
 
   /**
    * Keeps events whose markets in the listing traded at least this many contracts in
@@ -1360,6 +1398,11 @@ export interface InstrumentGetPredictionEventsParams {
    * does. Unrecognized values are ignored.
    */
   statuses?: string;
+
+  /**
+   * Comma-separated tags. Keeps events with any of them, ignoring case.
+   */
+  tags?: string;
 }
 
 export namespace InstrumentGetPredictionEventsParams {
