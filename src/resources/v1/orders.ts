@@ -729,7 +729,9 @@ export interface Order {
   updated_at: string;
 
   /**
-   * MIC code of the venue where the order is routed
+   * Where the order is routed: the `destination` MIC for a `DMA` order, or `ALGO`
+   * for any other strategy, including the default `SOR`, where Clear Street chooses
+   * the venue. Each execution's `venue` reports where that fill took place.
    */
   venue: string;
 
