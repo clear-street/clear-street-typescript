@@ -266,10 +266,28 @@ export interface Position {
   daily_unrealized_pnl_pct?: string | null;
 
   /**
+   * > **Alpha** — this field is experimental and may change or be removed at any
+   * > time.
+   *
+   * Event code of an event contract position; absent for other instrument types.
+   * When a null/undefined value is observed, it indicates it does not apply.
+   */
+  event_code?: string | null;
+
+  /**
    * The current market price of the instrument When a null/undefined value is
    * observed, it indicates that there is no available data.
    */
   instrument_price?: string | null;
+
+  /**
+   * > **Alpha** — this field is experimental and may change or be removed at any
+   * > time.
+   *
+   * Series code of an event contract position; absent for other instrument types.
+   * When a null/undefined value is observed, it indicates it does not apply.
+   */
+  series_code?: string | null;
 
   /**
    * Identifier of the underlying instrument, when available When a null/undefined
@@ -568,6 +586,16 @@ export interface PositionGetPositionInstructionsParams {
 
 export interface PositionGetPositionsParams {
   /**
+   * > **Alpha** — this parameter is experimental and may change or be removed at any
+   * > time.
+   *
+   * Comma-separated event codes. Returns only event contract positions in these
+   * events, or in the series in `series_codes`. Matched case-insensitively; unknown
+   * codes match nothing.
+   */
+  event_codes?: Array<string>;
+
+  /**
    * Comma-separated instrument identifiers
    */
   instrument_ids?: Array<string>;
@@ -589,6 +617,16 @@ export interface PositionGetPositionsParams {
    * pagination state; when provided, page_size is ignored.
    */
   page_token?: string;
+
+  /**
+   * > **Alpha** — this parameter is experimental and may change or be removed at any
+   * > time.
+   *
+   * Comma-separated series codes. Returns only event contract positions in these
+   * series, or in the events in `event_codes`. Matched case-insensitively; unknown
+   * codes match nothing.
+   */
+  series_codes?: Array<string>;
 
   /**
    * Field to sort by

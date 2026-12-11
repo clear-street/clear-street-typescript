@@ -101,10 +101,12 @@ describe('resource positions', () => {
       client.v1.positions.getPositions(
         0,
         {
+          event_codes: ['string'],
           instrument_ids: ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
           instrument_type: 'COMMON_STOCK',
           page_size: 1,
           page_token: 'U3RhaW5sZXNzIHJvY2tz',
+          series_codes: ['string'],
           sort_by: 'SYMBOL',
           sort_direction: 'ASC',
         },
