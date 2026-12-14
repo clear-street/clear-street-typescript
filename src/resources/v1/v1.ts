@@ -97,6 +97,7 @@ import {
   OptionExpiryDate,
   OptionsContract,
   OptionsContractList,
+  PayoutType,
   PredictionCategories,
   PredictionEvent,
   PredictionEventStatus,
@@ -109,6 +110,7 @@ import {
   PredictionSeries,
   PredictionSeriesList,
   ShortableAttribute,
+  StrikeType,
   TickRule,
 } from './instruments';
 import * as LocatesAPI from './locates';
@@ -584,6 +586,7 @@ export declare namespace V1 {
     type OptionExpiryDate as OptionExpiryDate,
     type OptionsContract as OptionsContract,
     type OptionsContractList as OptionsContractList,
+    type PayoutType as PayoutType,
     type PredictionCategories as PredictionCategories,
     type PredictionEvent as PredictionEvent,
     type PredictionEventStatus as PredictionEventStatus,
@@ -596,6 +599,7 @@ export declare namespace V1 {
     type PredictionSeries as PredictionSeries,
     type PredictionSeriesList as PredictionSeriesList,
     type ShortableAttribute as ShortableAttribute,
+    type StrikeType as StrikeType,
     type TickRule as TickRule,
     type InstrumentGetInstrumentByIDResponse as InstrumentGetInstrumentByIDResponse,
     type InstrumentGetInstrumentsResponse as InstrumentGetInstrumentsResponse,

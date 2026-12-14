@@ -198,6 +198,7 @@ Types:
 - <code><a href="./src/resources/v1/instruments.ts">OptionExpiryDate</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">OptionsContract</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">OptionsContractList</a></code>
+- <code><a href="./src/resources/v1/instruments.ts">PayoutType</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionCategories</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionEvent</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionEventStatus</a></code>
@@ -210,6 +211,7 @@ Types:
 - <code><a href="./src/resources/v1/instruments.ts">PredictionSeries</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionSeriesList</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">ShortableAttribute</a></code>
+- <code><a href="./src/resources/v1/instruments.ts">StrikeType</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">TickRule</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">InstrumentGetInstrumentByIDResponse</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">InstrumentGetInstrumentsResponse</a></code>

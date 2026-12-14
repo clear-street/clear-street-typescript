@@ -746,6 +746,12 @@ export interface OptionsContract {
 export type OptionsContractList = Array<OptionsContract>;
 
 /**
+ * How a market pays out. `binary` pays $1 or $0 per contract; `scalar` pays a
+ * value in between. Any other venue value passes through unchanged.
+ */
+export type PayoutType = string;
+
+/**
  * Categories of the prediction market contracts that can currently be listed.
  */
 export interface PredictionCategories {
@@ -912,6 +918,14 @@ export interface PredictionMarket {
   symbol: string;
 
   /**
+   * Highest settlement value that resolves YES, for range markets. Absent when the
+   * market has none or no value is stored. Present once the market has been read
+   * while open (about every 2 minutes) and for a while after it closes; absent
+   * otherwise.
+   */
+  cap_strike?: string | null;
+
+  /**
    * When trading is scheduled to close.
    */
   close_at?: string | null;
@@ -930,6 +944,14 @@ export interface PredictionMarket {
    * When settlement is expected after the market closes.
    */
   expected_settlement_at?: string | null;
+
+  /**
+   * Lowest settlement value that resolves YES, for threshold and range markets.
+   * Absent when the market has none or no value is stored. Present once the market
+   * has been read while open (about every 2 minutes) and for a while after it
+   * closes; absent otherwise.
+   */
+  floor_strike?: string | null;
 
   /**
    * Full title of the market, event and market together.
@@ -952,6 +974,13 @@ export interface PredictionMarket {
    * or `NO`. Absent otherwise, including for voided and scalar markets.
    */
   outcome?: PredictionMarketOutcome | null;
+
+  /**
+   * How the market pays out: `binary` pays $1 or $0 per contract, `scalar` pays a
+   * value in between. Present once the market has been read while open (about every
+   * 2 minutes) and for a while after it closes; absent otherwise.
+   */
+  payout_type?: PayoutType | null;
 
   /**
    * The question the market resolves.
@@ -981,10 +1010,17 @@ export interface PredictionMarket {
   settlement_price?: string | null;
 
   /**
-   * When the volume and price values were last refreshed. Absent when the market has
-   * no stored values.
+   * When the volume, price and strike values were last refreshed. Absent when the
+   * market has no stored values.
    */
   stats_updated_at?: string | null;
+
+  /**
+   * How to read `floor_strike` and `cap_strike`. Present once the market has been
+   * read while open (about every 2 minutes) and for a while after it closes; absent
+   * otherwise.
+   */
+  strike_type?: StrikeType | null;
 
   /**
    * Short title of the market, for example the name of the candidate.
@@ -1043,9 +1079,25 @@ export interface PredictionMarketSummary {
   symbol: string;
 
   /**
+   * Highest settlement value that resolves YES, for range markets. Absent when the
+   * market has none or no value is stored. Present once the market has been read
+   * while open (about every 2 minutes) and for a while after it closes; absent
+   * otherwise.
+   */
+  cap_strike?: string | null;
+
+  /**
    * When trading is scheduled to close.
    */
   close_at?: string | null;
+
+  /**
+   * Lowest settlement value that resolves YES, for threshold and range markets.
+   * Absent when the market has none or no value is stored. Present once the market
+   * has been read while open (about every 2 minutes) and for a while after it
+   * closes; absent otherwise.
+   */
+  floor_strike?: string | null;
 
   /**
    * Last traded price of the YES side, in dollars per contract. `0` when the market
@@ -1065,6 +1117,13 @@ export interface PredictionMarketSummary {
   outcome?: PredictionMarketOutcome | null;
 
   /**
+   * How the market pays out: `binary` pays $1 or $0 per contract, `scalar` pays a
+   * value in between. Present once the market has been read while open (about every
+   * 2 minutes) and for a while after it closes; absent otherwise.
+   */
+  payout_type?: PayoutType | null;
+
+  /**
    * Price of the YES side a day ago, in dollars per contract. Absent when no value
    * is stored.
    */
@@ -1077,10 +1136,17 @@ export interface PredictionMarketSummary {
   settlement_price?: string | null;
 
   /**
-   * When the volume and price values were last refreshed. Absent when the market has
-   * no stored values.
+   * When the volume, price and strike values were last refreshed. Absent when the
+   * market has no stored values.
    */
   stats_updated_at?: string | null;
+
+  /**
+   * How to read `floor_strike` and `cap_strike`. Present once the market has been
+   * read while open (about every 2 minutes) and for a while after it closes; absent
+   * otherwise.
+   */
+  strike_type?: StrikeType | null;
 
   /**
    * Short title of the market, for example the name of the candidate.
@@ -1132,6 +1198,13 @@ export interface PredictionSeriesList {
  * How readily a tradable equity can be shorted.
  */
 export type ShortableAttribute = 'EASY_TO_BORROW' | 'HARD_TO_BORROW' | 'NOT_SHORTABLE';
+
+/**
+ * How a market's strikes read. Known values: `greater`, `greater_or_equal`,
+ * `less`, `less_or_equal`, `between`, `functional`, `custom`, `structured`. Any
+ * other venue value passes through unchanged.
+ */
+export type StrikeType = string;
 
 /**
  * One band of an instrument's tick schedule. A price in the band is valid only if
@@ -1683,6 +1756,7 @@ export declare namespace Instruments {
     type OptionExpiryDate as OptionExpiryDate,
     type OptionsContract as OptionsContract,
     type OptionsContractList as OptionsContractList,
+    type PayoutType as PayoutType,
     type PredictionCategories as PredictionCategories,
     type PredictionEvent as PredictionEvent,
     type PredictionEventStatus as PredictionEventStatus,
@@ -1695,6 +1769,7 @@ export declare namespace Instruments {
     type PredictionSeries as PredictionSeries,
     type PredictionSeriesList as PredictionSeriesList,
     type ShortableAttribute as ShortableAttribute,
+    type StrikeType as StrikeType,
     type TickRule as TickRule,
     type InstrumentGetInstrumentByIDResponse as InstrumentGetInstrumentByIDResponse,
     type InstrumentGetInstrumentsResponse as InstrumentGetInstrumentsResponse,
