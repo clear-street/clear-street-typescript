@@ -146,6 +146,10 @@ export class Instruments extends APIResource {
    * `market_type`, such as `Game` or `Future`, are set per event, so two events of
    * one series can differ.
    *
+   * An event's `image_url` is the image of its series and its `featured_image_url`
+   * the event's own featured image. Each is absent when Kalshi has none, as are a
+   * market summary's `image_url` and `color_code`.
+   *
    * With `include_markets=true`, each event carries `markets`: a summary of every
    * market of the event, ordered by symbol, in any status. This includes paused
    * markets of a listed event and settled markets. Pages carry no totals: follow
@@ -187,6 +191,9 @@ export class Instruments extends APIResource {
    * combines with `market_ids`. Each market carries its stored `volume`,
    * `volume_24h`, `last_price` and `previous_price` when known.
    *
+   * Each market carries its `image_url` and `color_code`, each absent when Kalshi
+   * has none. `color_code` is passed through as Kalshi sends it.
+   *
    * Without `market_ids`, pages carry no totals: follow `next_page_token` until it
    * is absent. `market_ids` lookups are not paginated and ignore page parameters.
    *
@@ -215,9 +222,11 @@ export class Instruments extends APIResource {
    * > **Alpha** — this endpoint is experimental and may change or be removed at any
    * > time.
    *
-   * Lists the distinct series codes of prediction markets that can currently be
-   * listed: markets that are initialized or active and have not yet closed. Series
-   * are ordered by code.
+   * Lists the distinct series of prediction markets that can currently be listed:
+   * markets that are initialized or active and have not yet closed. Series are
+   * ordered by code.
+   *
+   * Each series carries its `image_url`, absent when Kalshi has none.
    *
    * `categories` keeps series with a market in any listed category, ignoring case.
    * Pages carry no totals: follow `next_page_token` until it is absent.
@@ -801,6 +810,16 @@ export interface PredictionEvent {
   event_period?: string | null;
 
   /**
+   * Featured image of the event. Absent when Kalshi has none.
+   */
+  featured_image_url?: string | null;
+
+  /**
+   * Image of the series the event belongs to. Absent when Kalshi has none.
+   */
+  image_url?: string | null;
+
+  /**
    * The league the event is part of. Absent when the event has none.
    */
   league?: string | null;
@@ -931,6 +950,12 @@ export interface PredictionMarket {
   close_at?: string | null;
 
   /**
+   * Color of the market for charts and labels, passed through as Kalshi sends it.
+   * Absent when Kalshi has none.
+   */
+  color_code?: string | null;
+
+  /**
    * Link to the contract terms document.
    */
   contract_terms_url?: string | null;
@@ -957,6 +982,11 @@ export interface PredictionMarket {
    * Full title of the market, event and market together.
    */
   full_title?: string | null;
+
+  /**
+   * Image of the market. Absent when Kalshi has none.
+   */
+  image_url?: string | null;
 
   /**
    * Last traded price of the YES side, in dollars per contract. `0` when the market
@@ -1092,12 +1122,23 @@ export interface PredictionMarketSummary {
   close_at?: string | null;
 
   /**
+   * Color of the market for charts and labels, passed through as Kalshi sends it.
+   * Absent when Kalshi has none.
+   */
+  color_code?: string | null;
+
+  /**
    * Lowest settlement value that resolves YES, for threshold and range markets.
    * Absent when the market has none or no value is stored. Present once the market
    * has been read while open (about every 2 minutes) and for a while after it
    * closes; absent otherwise.
    */
   floor_strike?: string | null;
+
+  /**
+   * Image of the market. Absent when Kalshi has none.
+   */
+  image_url?: string | null;
 
   /**
    * Last traded price of the YES side, in dollars per contract. `0` when the market
@@ -1182,6 +1223,11 @@ export interface PredictionSeries {
    * Series code, shared by the markets in the family.
    */
   code: string;
+
+  /**
+   * Image of the series. Absent when Kalshi has none.
+   */
+  image_url?: string | null;
 }
 
 /**
