@@ -134,6 +134,12 @@ export class Instruments extends APIResource {
    * close time across its listable markets. `open_at.*`, `close_at.*` and `sort_by`
    * use the same times.
    *
+   * An event's `event_at` is the date the event happens, and `event_period` the span
+   * it covers, such as `week`. `event_at` is not `close_at`: markets can stop
+   * trading before or after the event takes place. `event_at.*` bounds it and
+   * `sort_by=event_at` orders by it. Events without a date sort last in both
+   * directions and match no bound.
+   *
    * An event's `title` is the question of its first listable market by symbol, and
    * its `categories` are those of its listable markets. Its `tags` are those of its
    * series, so every event of a series has the same tags. Its `league` and its
@@ -776,6 +782,19 @@ export interface PredictionEvent {
   close_at?: string | null;
 
   /**
+   * The date the event happens, the time `event_at.*` and `sort_by=event_at` use. It
+   * is not `close_at`: a market can stop trading before or after the day its event
+   * takes place. Absent when the venue gives no date.
+   */
+  event_at?: string | null;
+
+  /**
+   * The span the event covers, such as `week`, as the venue reports it. Absent when
+   * the venue gives none.
+   */
+  event_period?: string | null;
+
+  /**
    * The league the event is part of. Absent when the event has none.
    */
   league?: string | null;
@@ -1310,6 +1329,8 @@ export interface InstrumentGetPredictionEventsParams {
 
   close_at?: InstrumentGetPredictionEventsParams.CloseAt;
 
+  event_at?: InstrumentGetPredictionEventsParams.EventAt;
+
   /**
    * Embed a summary of every market of each event, in any status. Default false.
    */
@@ -1382,7 +1403,7 @@ export interface InstrumentGetPredictionEventsParams {
    * Events with no value for a volume or move key come last in both directions. Ties
    * break on event code ascending.
    */
-  sort_by?: 'OPEN_AT' | 'CLOSE_AT' | 'VOLUME' | 'VOLUME_24H' | 'PRICE_MOVE_24H';
+  sort_by?: 'OPEN_AT' | 'CLOSE_AT' | 'EVENT_AT' | 'VOLUME' | 'VOLUME_24H' | 'PRICE_MOVE_24H';
 
   /**
    * Sort direction. Defaults to ascending. Ignored when sorting by relevance.
@@ -1437,6 +1458,46 @@ export namespace InstrumentGetPredictionEventsParams {
 
     /**
      * Return only rows where `close_at` is on or before the given value. A bare
+     * `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches through
+     * the end of that day. See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+     * the resulting range is inverted.
+     */
+    lte?: string;
+  }
+
+  export interface EventAt {
+    /**
+     * Return only rows where `event_at` is strictly after the given value. A bare
+     * `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches from the
+     * start of the following day. See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+     * the resulting range is inverted.
+     */
+    gt?: string;
+
+    /**
+     * Return only rows where `event_at` is on or after the given value. A bare
+     * `YYYY-MM-DD` date expands to the start of that day (UTC). See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+     * the resulting range is inverted.
+     */
+    gte?: string;
+
+    /**
+     * Return only rows where `event_at` is strictly before the given value. A bare
+     * `YYYY-MM-DD` date expands to the start of that day (UTC). See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for accepted formats, bare-date expansion, and combining bounds. Returns 400 if
+     * the resulting range is inverted.
+     */
+    lt?: string;
+
+    /**
+     * Return only rows where `event_at` is on or before the given value. A bare
      * `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches through
      * the end of that day. See
      * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)

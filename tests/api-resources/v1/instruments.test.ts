@@ -127,6 +127,12 @@ describe('resource instruments', () => {
             lt: 'lt',
             lte: 'lte',
           },
+          event_at: {
+            gt: 'gt',
+            gte: 'gte',
+            lt: 'lt',
+            lte: 'lte',
+          },
           include_markets: true,
           include_settled: true,
           leagues: 'leagues',
