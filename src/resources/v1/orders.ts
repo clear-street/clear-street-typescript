@@ -793,6 +793,13 @@ export interface Order {
   instrument_id?: string | null;
 
   /**
+   * Full name of the instrument. `null` for options, for a multileg strategy whose
+   * legs are reported individually in `legs[]`, or when the name is unavailable.
+   * When a null/undefined value is observed, it indicates it does not apply.
+   */
+  instrument_name?: string | null;
+
+  /**
    * Type of security. `null` when the order is a multileg strategy whose legs are
    * reported individually in `legs[]`. When a null/undefined value is observed, it
    * indicates it does not apply.
@@ -965,6 +972,12 @@ export interface OrderLeg {
    * apply.
    */
   instrument_id?: string | null;
+
+  /**
+   * Full name of this leg's instrument. `null` for option legs or when unavailable.
+   * When a null/undefined value is observed, it indicates it does not apply.
+   */
+  instrument_name?: string | null;
 
   /**
    * Type of security for this leg. `null` when the leg's instrument could not be
