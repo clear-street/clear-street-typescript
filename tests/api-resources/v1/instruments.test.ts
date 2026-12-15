@@ -133,6 +133,7 @@ describe('resource instruments', () => {
             lt: 'lt',
             lte: 'lte',
           },
+          frequencies: ['FIFTEEN_MIN'],
           include_markets: true,
           include_settled: true,
           leagues: 'leagues',

@@ -132,6 +132,7 @@ export {
   type PredictionMarketSummary,
   type PredictionMarkets,
   type PredictionSeries,
+  type PredictionSeriesFrequency,
   type PredictionSeriesList,
   type ShortableAttribute,
   type StrikeType,

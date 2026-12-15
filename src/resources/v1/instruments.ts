@@ -815,6 +815,11 @@ export interface PredictionEvent {
   featured_image_url?: string | null;
 
   /**
+   * How often a prediction market series recurs.
+   */
+  frequency?: PredictionSeriesFrequency;
+
+  /**
    * Image of the series the event belongs to. Absent when Kalshi has none.
    */
   image_url?: string | null;
@@ -1225,10 +1230,29 @@ export interface PredictionSeries {
   code: string;
 
   /**
+   * How often a prediction market series recurs.
+   */
+  frequency?: PredictionSeriesFrequency;
+
+  /**
    * Image of the series. Absent when Kalshi has none.
    */
   image_url?: string | null;
 }
+
+/**
+ * How often a prediction market series recurs.
+ */
+export type PredictionSeriesFrequency =
+  | 'FIFTEEN_MIN'
+  | 'HOURLY'
+  | 'DAILY'
+  | 'WEEKLY'
+  | 'MONTHLY'
+  | 'QUARTERLY'
+  | 'ANNUAL'
+  | 'ONE_OFF'
+  | 'CUSTOM';
 
 /**
  * Prediction market series with at least one market that can currently be listed.
@@ -1449,6 +1473,17 @@ export interface InstrumentGetPredictionEventsParams {
   close_at?: InstrumentGetPredictionEventsParams.CloseAt;
 
   event_at?: InstrumentGetPredictionEventsParams.EventAt;
+
+  /**
+   * > **Alpha** — this parameter is experimental and may change or be removed at any
+   * > time.
+   *
+   * Comma-separated series frequencies: `FIFTEEN_MIN`, `HOURLY`, `DAILY`, `WEEKLY`,
+   * `MONTHLY`, `QUARTERLY`, `ANNUAL`, `ONE_OFF`, `CUSTOM`. Keeps events matching any
+   * listed frequency, ignoring case. Unrecognized values are ignored. A supplied
+   * list with no recognized values matches no events.
+   */
+  frequencies?: Array<PredictionSeriesFrequency>;
 
   /**
    * Embed a summary of every market of each event, in any status. Default false.
@@ -1813,6 +1848,7 @@ export declare namespace Instruments {
     type PredictionMarketSummary as PredictionMarketSummary,
     type PredictionMarkets as PredictionMarkets,
     type PredictionSeries as PredictionSeries,
+    type PredictionSeriesFrequency as PredictionSeriesFrequency,
     type PredictionSeriesList as PredictionSeriesList,
     type ShortableAttribute as ShortableAttribute,
     type StrikeType as StrikeType,

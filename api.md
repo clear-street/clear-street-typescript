@@ -209,6 +209,7 @@ Types:
 - <code><a href="./src/resources/v1/instruments.ts">PredictionMarketSummary</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionMarkets</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionSeries</a></code>
+- <code><a href="./src/resources/v1/instruments.ts">PredictionSeriesFrequency</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">PredictionSeriesList</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">ShortableAttribute</a></code>
 - <code><a href="./src/resources/v1/instruments.ts">StrikeType</a></code>
