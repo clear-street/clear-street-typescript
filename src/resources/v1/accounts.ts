@@ -522,6 +522,7 @@ export type ActivityType =
   | 'CORPORATE_ACTION'
   | 'TAX_WITHHOLDING'
   | 'ADJUSTMENT'
+  | 'REWARDS'
   | 'OTHER';
 
 /**
@@ -981,6 +982,7 @@ export interface AccountGetNonTradeActivitiesParams {
     | 'CORPORATE_ACTION'
     | 'TAX_WITHHOLDING'
     | 'ADJUSTMENT'
+    | 'REWARDS'
     | 'OTHER'
   >;
 
