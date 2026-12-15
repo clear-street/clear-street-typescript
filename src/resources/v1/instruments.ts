@@ -1466,9 +1466,9 @@ export interface InstrumentGetOptionContractsParams {
 export interface InstrumentGetPredictionEventsParams {
   /**
    * Comma-separated categories. Keeps events with a listable market in any of them,
-   * ignoring case.
+   * ignoring case. An empty value is the same as omitting it.
    */
-  categories?: string;
+  categories?: Array<string>;
 
   close_at?: InstrumentGetPredictionEventsParams.CloseAt;
 
@@ -1498,23 +1498,25 @@ export interface InstrumentGetPredictionEventsParams {
   include_settled?: boolean;
 
   /**
-   * Comma-separated leagues. Keeps events of any of them, ignoring case.
+   * Comma-separated leagues. Keeps events of any of them, ignoring case. An empty
+   * value is the same as omitting it.
    */
-  leagues?: string;
+  leagues?: Array<string>;
 
   /**
    * Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
    * markets, in any status; the other filters still apply. Ids that match no market
-   * are reported: `207`, or `404` when none match.
+   * are reported: `207`, or `404` when none match. An empty value returns `400`.
    */
-  market_ids?: string;
+  market_ids?: Array<string>;
 
   /**
    * Comma-separated market types, such as `Games` or `Futures`. Keeps events with
    * any of them, ignoring case. A value that ends in `s` also matches without it:
-   * `Games` matches the market type `Game`.
+   * `Games` matches the market type `Game`. An empty value is the same as omitting
+   * it.
    */
-  market_types?: string;
+  market_types?: Array<string>;
 
   /**
    * Keeps events whose markets in the listing traded at least this many contracts in
@@ -1548,9 +1550,10 @@ export interface InstrumentGetPredictionEventsParams {
   search?: string;
 
   /**
-   * Comma-separated series codes. Keeps events of those series, ignoring case.
+   * Comma-separated series codes. Keeps events of those series, ignoring case. An
+   * empty value is the same as omitting it.
    */
-  series_codes?: string;
+  series_codes?: Array<string>;
 
   /**
    * Sort key. Defaults to relevance when `search` is set, else the event code.
@@ -1570,14 +1573,16 @@ export interface InstrumentGetPredictionEventsParams {
    * market is settled). Keeps events matching any listed status, judged over all of
    * an event's markets; an event's `status` is the value it matches. Listing
    * `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled`
-   * does. Unrecognized values are ignored.
+   * does. Unrecognized values are ignored. An empty value is the same as omitting
+   * it.
    */
-  statuses?: string;
+  statuses?: Array<'ACTIVE' | 'UPCOMING' | 'SETTLED'>;
 
   /**
-   * Comma-separated tags. Keeps events with any of them, ignoring case.
+   * Comma-separated tags. Keeps events with any of them, ignoring case. An empty
+   * value is the same as omitting it.
    */
-  tags?: string;
+  tags?: Array<string>;
 }
 
 export namespace InstrumentGetPredictionEventsParams {
@@ -1712,9 +1717,9 @@ export interface InstrumentGetPredictionMarketsParams {
   /**
    * Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually
    * exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction`
-   * or `min_volume_24h`.
+   * or `min_volume_24h`. An empty value returns `400`.
    */
-  market_ids?: string;
+  market_ids?: Array<string>;
 
   /**
    * Keeps markets traded at least this many contracts in the last 24 hours. Markets
@@ -1751,17 +1756,18 @@ export interface InstrumentGetPredictionMarketsParams {
    * Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`,
    * `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every
    * status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are
-   * accepted. Unrecognized values are ignored.
+   * accepted. Unrecognized values are ignored. An empty value is the same as
+   * omitting it.
    */
-  statuses?: string;
+  statuses?: Array<'OPEN' | 'UNOPENED' | 'PAUSED' | 'CLOSED' | 'SETTLED'>;
 }
 
 export interface InstrumentGetPredictionSeriesParams {
   /**
    * Comma-separated categories. Keeps series with a market in any of them, ignoring
-   * case.
+   * case. An empty value is the same as omitting it.
    */
-  categories?: string;
+  categories?: Array<string>;
 
   /**
    * The number of items to return per page. Only used when page_token is not

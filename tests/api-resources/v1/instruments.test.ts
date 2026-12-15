@@ -120,7 +120,7 @@ describe('resource instruments', () => {
     await expect(
       client.v1.instruments.getPredictionEvents(
         {
-          categories: 'categories',
+          categories: ['string'],
           close_at: {
             gt: 'gt',
             gte: 'gte',
@@ -136,9 +136,9 @@ describe('resource instruments', () => {
           frequencies: ['FIFTEEN_MIN'],
           include_markets: true,
           include_settled: true,
-          leagues: 'leagues',
-          market_ids: 'market_ids',
-          market_types: 'market_types',
+          leagues: ['string'],
+          market_ids: ['string'],
+          market_types: ['string'],
           min_volume_24h: 'min_volume_24h',
           open_at: {
             gt: 'gt',
@@ -149,11 +149,11 @@ describe('resource instruments', () => {
           page_size: 1,
           page_token: 'U3RhaW5sZXNzIHJvY2tz',
           search: 'search',
-          series_codes: 'series_codes',
+          series_codes: ['string'],
           sort_by: 'OPEN_AT',
           sort_direction: 'ASC',
-          statuses: 'statuses',
-          tags: 'tags',
+          statuses: ['ACTIVE'],
+          tags: ['string'],
         },
         { path: '/_stainless_unknown_path' },
       ),
@@ -177,13 +177,13 @@ describe('resource instruments', () => {
       client.v1.instruments.getPredictionMarkets(
         {
           event_code: 'event_code',
-          market_ids: 'market_ids',
+          market_ids: ['string'],
           min_volume_24h: 'min_volume_24h',
           page_size: 1,
           page_token: 'U3RhaW5sZXNzIHJvY2tz',
           sort_by: 'VOLUME',
           sort_direction: 'ASC',
-          statuses: 'statuses',
+          statuses: ['OPEN'],
         },
         { path: '/_stainless_unknown_path' },
       ),
@@ -206,7 +206,7 @@ describe('resource instruments', () => {
     await expect(
       client.v1.instruments.getPredictionSeries(
         {
-          categories: 'categories',
+          categories: ['string'],
           page_size: 1,
           page_token: 'U3RhaW5sZXNzIHJvY2tz',
         },
