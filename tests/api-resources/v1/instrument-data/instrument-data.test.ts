@@ -27,6 +27,12 @@ describe('resource instrumentData', () => {
           event_types: ['EARNINGS'],
           from_date: 'from_date',
           instrument_ids: ['x'],
+          market_cap: {
+            gt: 0,
+            gte: 0,
+            lt: 0,
+            lte: 0,
+          },
           page_size: 1,
           page_token: 'U3RhaW5sZXNzIHJvY2tz',
           to_date: 'to_date',

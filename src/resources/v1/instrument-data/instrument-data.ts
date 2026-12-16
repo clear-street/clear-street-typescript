@@ -1645,6 +1645,8 @@ export interface InstrumentDataGetAllInstrumentEventsParams {
    */
   instrument_ids?: Array<OrdersAPI.InstrumentIDOrSymbol>;
 
+  market_cap?: InstrumentDataGetAllInstrumentEventsParams.MarketCap;
+
   /**
    * The number of items to return per page. Only used when page_token is not
    * provided. A value of 0 is rejected; a value above the maximum is treated as the
@@ -1662,6 +1664,50 @@ export interface InstrumentDataGetAllInstrumentEventsParams {
    * The end date for the query range, inclusive (YYYY-MM-DD).
    */
   to_date?: string;
+}
+
+export namespace InstrumentDataGetAllInstrumentEventsParams {
+  export interface MarketCap {
+    /**
+     * Return only rows where the instrument's current market cap in USD is strictly
+     * greater than the given value. Events for instruments with no market cap are
+     * excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+     * non-negative number (no scientific notation). See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for combining bounds. Returns 400 if the resulting range is inverted.
+     */
+    gt?: number;
+
+    /**
+     * Return only rows where the instrument's current market cap in USD is greater
+     * than or equal to the given value. Events for instruments with no market cap are
+     * excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+     * non-negative number (no scientific notation). See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for combining bounds. Returns 400 if the resulting range is inverted.
+     */
+    gte?: number;
+
+    /**
+     * Return only rows where the instrument's current market cap in USD is strictly
+     * less than the given value. Events for instruments with no market cap are
+     * excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+     * non-negative number (no scientific notation). See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for combining bounds. Returns 400 if the resulting range is inverted.
+     */
+    lt?: number;
+
+    /**
+     * Return only rows where the instrument's current market cap in USD is less than
+     * or equal to the given value. Events for instruments with no market cap are
+     * excluded. Market cap is refreshed from fundamentals, not live. Send a plain
+     * non-negative number (no scientific notation). See
+     * [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters)
+     * for combining bounds. Returns 400 if the resulting range is inverted.
+     */
+    lte?: number;
+  }
 }
 
 export interface InstrumentDataGetInstrumentAnalystConsensusParams {
