@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   promote:
-    runs-on: ubuntu-latest
+    runs-on: clst-small
     # Serialize runs without cancelling one mid-push; a queued run promotes the
     # latest staging main, so skipped intermediate runs lose nothing.
     concurrency:

@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   lock:
-    runs-on: ubuntu-latest
+    runs-on: clst-small
     if: github.repository == 'clear-street-internal/clear-street-active-typescript-staging'
     env:
       PRODUCTION_REPO: clear-street/clear-street-typescript
