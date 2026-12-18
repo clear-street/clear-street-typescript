@@ -21,7 +21,7 @@ on:
 jobs:
   back-sync:
     # Fast-forward production main back onto staging so the trunks stay identical.
-    runs-on: ubuntu-latest
+    runs-on: clst-small
     if: >-
       github.repository == 'clear-street-internal/clear-street-active-typescript-staging' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
@@ -123,6 +123,9 @@ jobs:
   notify-back-sync:
     # On a published release, tell staging to back-sync now instead of waiting for
     # the poll. Dispatch-only: it cannot write production or staging contents.
+    # Stays on ubuntu-latest, not clst-small: this job runs in the production org,
+    # which has no clst-small runners, so if it were ever re-enabled it would wait
+    # for a runner forever.
     runs-on: ubuntu-latest
     if: false # disabled: STLC_CLIENT_ID/STLC_PRIVATE_KEY not set in production; back-sync polls instead
     permissions:
@@ -175,7 +178,7 @@ jobs:
     # When out-of-band custom code lands on staging main, tell the config repo to
     # re-seal now instead of waiting for its scheduled sync. The loop guards skip
     # stlc's own pushes, so the bot's commits can't trigger a re-seal loop.
-    runs-on: ubuntu-latest
+    runs-on: clst-small
     if: >-
       github.repository == 'clear-street-internal/clear-street-active-typescript-staging' &&
       github.event_name == 'push'
