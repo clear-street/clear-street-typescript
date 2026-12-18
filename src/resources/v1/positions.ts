@@ -18,6 +18,10 @@ export class Positions extends APIResource {
    * or `CANCEL_FAILED` state arrives asynchronously and is observable via subsequent
    * GETs.
    *
+   * Only an `EXERCISE` can be cancelled. `DO_NOT_EXERCISE` and `CONTRARY_EXERCISE`
+   * instructions go to the clearing house as soon as they are submitted and are
+   * final; cancelling one is rejected with reason `CANCEL_NOT_PERMITTED`.
+   *
    * @example
    * ```ts
    * const response =
@@ -331,8 +335,9 @@ export interface PositionInstruction {
   account_id: number;
 
   /**
-   * Caller-supplied idempotency key echoed from the submit request; the
-   * server-assigned fallback when none was supplied.
+   * Caller-supplied reference echoed from the submit request; the server-assigned
+   * fallback when none was supplied. Not required to be unique; address the
+   * instruction by `id`.
    */
   client_instruction_id: string;
 
@@ -455,7 +460,7 @@ export interface PositionInstructionRejection {
  * - `ACCEPTED`: terminal — accepted by the clearing venue.
  * - `REJECTED`: terminal rejection; `rejection_reason` carries the detail. Covers
  *   both venue-reported rejections and rejections raised before the instruction
- *   reached the clearing venue (e.g. duplicate `client_instruction_id`,
+ *   reached the clearing venue (e.g. a duplicate of a live instruction,
  *   `DO_NOT_EXERCISE` / `CONTRARY_EXERCISE` submitted on a non-expiry day,
  *   insufficient position, or an instrument that does not resolve).
  * - `CANCEL_REQUESTED`: cancel accepted; final cancel state pending.
@@ -496,8 +501,12 @@ export interface PositionInstructionSubmissionRequest {
   quantity: string;
 
   /**
-   * Caller-supplied idempotency key. Echoed on the response. The server generates a
-   * unique id when omitted.
+   * Caller-supplied reference, echoed on the response; the server generates one when
+   * omitted. Not required to be unique and never used to address the instruction:
+   * cancel and look it up by the server-assigned `id`. Resubmitting an instruction
+   * that is still live for the same contract, instruction type and business day is
+   * rejected with `DUPLICATE_INSTRUCTION`, whose `existing_id` is the live
+   * instruction's `id`.
    */
   client_instruction_id?: string | null;
 }
