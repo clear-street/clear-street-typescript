@@ -1,6 +1,6 @@
 {
   "name": "@clear-street/clearstreet",
-  "version": "0.155.0",
+  "version": "0.156.0",
   "description": "The official TypeScript library for the Clear Street API",
   "author": "Clear Street <concierge@clearstreet.com>",
   "types": "dist/index.d.ts",
