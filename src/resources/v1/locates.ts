@@ -172,7 +172,9 @@ export interface LocateRate {
   instrument_id: string;
 
   /**
-   * Borrow rate, expressed as a decimal (e.g. 0.037012 for 3.7012%).
+   * Annualized borrow rate as a signed decimal (e.g. 0.037012 for 3.7012%). A
+   * positive rate is a credit to the account that holds the short position; a
+   * negative rate is a charge.
    */
   rate: string;
 
