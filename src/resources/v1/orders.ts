@@ -327,9 +327,6 @@ export interface Execution {
   instrument_id?: string | null;
 
   /**
-   * > **Alpha** — this field is experimental and may change or be removed at any
-   * > time.
-   *
    * Individual legs of a strategy-level multileg fill. Omitted for single-security
    * and individual-leg fills.
    */
@@ -466,7 +463,18 @@ export type InstrumentIDOrSymbol = string;
  */
 export interface NewOrderMultilegLegRequest {
   /**
-   * Ratio for the leg.
+   * Trading symbol (e.g. "AAPL" or OSI symbol for options)
+   */
+  instrument_id: SecurityIdentifier;
+
+  /**
+   * Open or close intent for this leg. Use `OPEN` or `CLOSE`.
+   */
+  position_intent: RequestPositionEffect;
+
+  /**
+   * Positive whole number of contracts this leg trades per strategy unit. The ratios
+   * across all legs must be in lowest terms: send 1 and 1, not 2 and 2.
    */
   ratio: string;
 
@@ -476,37 +484,30 @@ export interface NewOrderMultilegLegRequest {
   side: Side;
 
   /**
-   * Optional leg reference identifier.
+   * Optional client reference for the leg. The order response does not return it.
    */
   id?: string | null;
-
-  /**
-   * Trading symbol (e.g. "AAPL" or OSI symbol for options)
-   */
-  instrument_id?: SecurityIdentifier | null;
-
-  /**
-   * Required. Open/close intent for this leg.
-   */
-  position_intent?: RequestPositionEffect | null;
 }
 
 /**
- * Request to submit a new multileg order strategy.
+ * Request to submit a new multileg order strategy. Replace the example option
+ * symbols with contracts available to trade.
  */
 export interface NewOrderMultilegRequest {
   /**
-   * Legs that compose the strategy.
+   * Legs that compose the strategy. A strategy has 2 to 4 legs on one underlier and
+   * must form a supported strategy.
    */
   legs: Array<NewOrderMultilegLegRequest>;
 
   /**
-   * Type of order (currently MARKET or LIMIT for multileg strategy submission)
+   * Type of order. A multileg order accepts `MARKET` or `LIMIT` only.
    */
   order_type: RequestOrderType;
 
   /**
-   * Time in force
+   * Time in force. `MARKET` orders require `DAY`. `LIMIT` orders accept `DAY` or
+   * `GOOD_TILL_CANCEL`.
    */
   time_in_force: RequestTimeInForce;
 
@@ -517,12 +518,14 @@ export interface NewOrderMultilegRequest {
   id?: string | null;
 
   /**
-   * Strategy price, required for LIMIT orders.
+   * Net price per strategy unit. Required for `LIMIT` orders. A positive price is a
+   * debit, a negative price is a credit, and zero is allowed.
    */
   limit_price?: string | null;
 
   /**
-   * Optional strategy-level quantity. Multiplies leg quantities. Defaults to 1.
+   * Number of strategy units to trade. The quantity of each leg is `quantity`
+   * multiplied by the leg's `ratio`. Defaults to 1.
    */
   quantity?: string;
 }
@@ -704,12 +707,13 @@ export interface Order {
   order_type: OrderType;
 
   /**
-   * Total order quantity
+   * Total order quantity. For a multileg order, the number of strategy units.
    */
   quantity: string;
 
   /**
-   * Side of the order (BUY or SELL)
+   * Side of the order (BUY or SELL). Always `BUY` for a multileg order; each leg
+   * reports its own side in `legs[]`.
    */
   side: Side;
 
@@ -807,9 +811,6 @@ export interface Order {
   instrument_type?: V1API.SecurityType | null;
 
   /**
-   * > **Alpha** — this field is experimental and may change or be removed at any
-   * > time.
-   *
    * Individual legs of a multileg strategy order. Omitted for single-leg orders.
    */
   legs?: Array<OrderLeg>;
@@ -901,10 +902,11 @@ export interface Order {
 
   /**
    * Instrument ID of the option's underlying instrument. Populated only for options
-   * orders. A `null` means one of two things: the order is not an option, so the
-   * field does not apply; or the order is an option whose underlier has not yet been
-   * resolved. When a null/undefined value is observed, it indicates it does not
-   * apply.
+   * orders. A `null` means one of three things: the order is not an option, so the
+   * field does not apply; the order is an option whose underlier has not yet been
+   * resolved; or the order is a multileg strategy, whose legs report their own
+   * underliers in `legs[]`. When a null/undefined value is observed, it indicates it
+   * does not apply.
    */
   underlying_instrument_id?: string | null;
 
@@ -959,10 +961,9 @@ export interface OrderLeg {
   side: Side;
 
   /**
-   * Average fill price for this leg across its executions, as reported by the venue
-   * (FIX 6 on an individual-leg 442=2 execution report). `null` when the leg has no
-   * fills (no data), not `0`. When a null/undefined value is observed, it indicates
-   * that there is no available data.
+   * Average fill price for this leg across its executions, as reported by the venue.
+   * `null` when the leg has no fills (no data), not `0`. When a null/undefined value
+   * is observed, it indicates that there is no available data.
    */
   average_fill_price?: string | null;
 
@@ -1406,6 +1407,10 @@ export interface OtoResponse {
  * Request to replace (modify) an existing order
  *
  * At least one field must be provided.
+ *
+ * A multileg replacement accepts only `quantity` and `limit_price`. Setting any
+ * other replace field returns HTTP 400. The engine rejects a multileg replacement
+ * until the leg fills match the strategy ratios.
  */
 export interface ReplaceOrderRequest {
   /**
@@ -1648,9 +1653,6 @@ export interface OrderGetOrdersParams {
   instrument_type?: 'COMMON_STOCK' | 'INDEX' | 'OPTION' | 'CASH' | 'EVENT_CONTRACT';
 
   /**
-   * > **Alpha** — this parameter is experimental and may change or be removed at any
-   * > time.
-   *
    * Filter by whether the order is a multileg strategy. Omitted returns all orders;
    * true returns only multileg orders; false excludes them.
    */

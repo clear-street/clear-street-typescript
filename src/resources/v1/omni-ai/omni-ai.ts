@@ -137,6 +137,7 @@ export type Capability =
   | 'OPEN_CHART'
   | 'OPEN_SCREENER'
   | 'OPEN_ENTITLEMENT_CONSENT'
+  | 'PREFILL_MULTILEG_ORDER'
   | 'RENDER_UI';
 
 /**
@@ -435,6 +436,10 @@ export interface PrefillModifyOrderAction {
  * Request to replace (modify) an existing order
  *
  * At least one field must be provided.
+ *
+ * A multileg replacement accepts only `quantity` and `limit_price`. Setting any
+ * other replace field returns HTTP 400. The engine rejects a multileg replacement
+ * until the leg fills match the strategy ratios.
  */
 export interface PrefillModifyOrderRequest {
   /**
@@ -483,6 +488,64 @@ export interface PrefillModifyOrderRequest {
    * New trailing offset type (PRICE or BPS)
    */
   trailing_offset_type?: OrdersAPI.TrailingOffsetType | null;
+}
+
+/**
+ * Multileg strategy prefill action.
+ */
+export interface PrefillNewMultilegOrderAction {
+  /**
+   * Multileg orders to prefill using the same shape accepted by the orders API.
+   */
+  orders: Array<PrefillNewMultilegOrderRequest>;
+}
+
+/**
+ * Request to submit a new multileg order strategy. Replace the example option
+ * symbols with contracts available to trade.
+ */
+export interface PrefillNewMultilegOrderRequest {
+  /**
+   * Legs that compose the strategy. A strategy has 2 to 4 legs on one underlier and
+   * must form a supported strategy.
+   */
+  legs: Array<OrdersAPI.NewOrderMultilegLegRequest>;
+
+  /**
+   * Type of order. A multileg order accepts `MARKET` or `LIMIT` only.
+   */
+  order_type: OrdersAPI.RequestOrderType;
+
+  /**
+   * Time in force. `MARKET` orders require `DAY`. `LIMIT` orders accept `DAY` or
+   * `GOOD_TILL_CANCEL`.
+   */
+  time_in_force: OrdersAPI.RequestTimeInForce;
+
+  /**
+   * Optional client-provided unique ID (idempotency). Required to be unique per
+   * account.
+   */
+  id?: string | null;
+
+  /**
+   * Interaction-tracking identity. Absent on messages created before tracking. When
+   * a null/undefined value is observed, it indicates that there is no available
+   * data.
+   */
+  item_id?: string | null;
+
+  /**
+   * Net price per strategy unit. Required for `LIMIT` orders. A positive price is a
+   * debit, a negative price is a credit, and zero is allowed.
+   */
+  limit_price?: string | null;
+
+  /**
+   * Number of strategy units to trade. The quantity of each leg is `quantity`
+   * multiplied by the leg's `ratio`. Defaults to 1.
+   */
+  quantity?: string;
 }
 
 /**
@@ -609,7 +672,8 @@ export interface PrefillNewOrderRequest {
 export type PrefillOrderAction =
   | PrefillOrderAction.PrefillNewOrderAction
   | PrefillOrderAction.PrefillCancelOrderAction
-  | PrefillOrderAction.PrefillModifyOrderAction;
+  | PrefillOrderAction.PrefillModifyOrderAction
+  | PrefillOrderAction.PrefillNewMultilegOrderAction;
 
 export namespace PrefillOrderAction {
   /**
@@ -631,6 +695,13 @@ export namespace PrefillOrderAction {
    */
   export interface PrefillModifyOrderAction extends OmniAIAPI.PrefillModifyOrderAction {
     action_type: 'MODIFY';
+  }
+
+  /**
+   * Create one or more new multileg strategy orders.
+   */
+  export interface PrefillNewMultilegOrderAction extends OmniAIAPI.PrefillNewMultilegOrderAction {
+    action_type: 'NEW_MULTILEG';
   }
 }
 
@@ -809,6 +880,8 @@ export declare namespace OmniAI {
     type PrefillCancelOrderRequest as PrefillCancelOrderRequest,
     type PrefillModifyOrderAction as PrefillModifyOrderAction,
     type PrefillModifyOrderRequest as PrefillModifyOrderRequest,
+    type PrefillNewMultilegOrderAction as PrefillNewMultilegOrderAction,
+    type PrefillNewMultilegOrderRequest as PrefillNewMultilegOrderRequest,
     type PrefillNewOrderAction as PrefillNewOrderAction,
     type PrefillNewOrderRequest as PrefillNewOrderRequest,
     type PrefillOrderAction as PrefillOrderAction,

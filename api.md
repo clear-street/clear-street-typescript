@@ -282,6 +282,8 @@ Types:
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillCancelOrderRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillModifyOrderAction</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillModifyOrderRequest</a></code>
+- <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillNewMultilegOrderAction</a></code>
+- <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillNewMultilegOrderRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillNewOrderAction</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillNewOrderRequest</a></code>
 - <code><a href="./src/resources/v1/omni-ai/omni-ai.ts">PrefillOrderAction</a></code>

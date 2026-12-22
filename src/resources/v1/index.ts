@@ -193,6 +193,8 @@ export {
   type PrefillCancelOrderRequest,
   type PrefillModifyOrderAction,
   type PrefillModifyOrderRequest,
+  type PrefillNewMultilegOrderAction,
+  type PrefillNewMultilegOrderRequest,
   type PrefillNewOrderAction,
   type PrefillNewOrderRequest,
   type PrefillOrderAction,
