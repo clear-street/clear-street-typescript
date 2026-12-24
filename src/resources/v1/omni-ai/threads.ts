@@ -207,6 +207,9 @@ export type ConversationMode = 'instant' | 'deep_insights';
  * Continue-thread message creation request body.
  */
 export interface CreateMessageRequest {
+  /**
+   * Follow-up message. Tabs and line breaks are the only allowed control characters.
+   */
   text: string;
 
   /**
@@ -271,8 +274,15 @@ export interface CreateThreadRequest {
    */
   target?: DeepInsightsTarget | null;
 
+  /**
+   * Instant-chat message. Tabs and line breaks are the only allowed control
+   * characters.
+   */
   text?: string | null;
 
+  /**
+   * Research thesis. Tabs and line breaks are the only allowed control characters.
+   */
   thesis?: string | null;
 }
 
@@ -504,6 +514,9 @@ export interface ThreadGetThreadsResponse extends Shared.BaseResponse {
 }
 
 export interface ThreadCreateMessageParams {
+  /**
+   * Follow-up message. Tabs and line breaks are the only allowed control characters.
+   */
   text: string;
 
   /**
@@ -547,8 +560,15 @@ export interface ThreadCreateThreadParams {
    */
   target?: DeepInsightsTarget | null;
 
+  /**
+   * Instant-chat message. Tabs and line breaks are the only allowed control
+   * characters.
+   */
   text?: string | null;
 
+  /**
+   * Research thesis. Tabs and line breaks are the only allowed control characters.
+   */
   thesis?: string | null;
 }
 
