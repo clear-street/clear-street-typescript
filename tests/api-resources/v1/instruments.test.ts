@@ -133,6 +133,7 @@ describe('resource instruments', () => {
             lt: 'lt',
             lte: 'lte',
           },
+          event_codes: ['string'],
           frequencies: ['FIFTEEN_MIN'],
           include_markets: true,
           include_settled: true,

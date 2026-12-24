@@ -109,8 +109,7 @@ export class Instruments extends APIResource {
    * ignoring case and punctuation; text with no searchable word, such as `the`,
    * matches nothing. A word of four or more letters that matches nothing is replaced
    * by up to three close spellings. Without `sort_by`, the best match comes first,
-   * closest spellings first. Search covers listable events unless
-   * `include_settled=true`.
+   * closest spellings first. Search covers listable events by default.
    *
    * With `include_settled=true`, settled and expired events are listed too: every
    * market counts as listable for `categories`, `title`, `open_at.*`, `close_at.*`,
@@ -159,6 +158,14 @@ export class Instruments extends APIResource {
    * markets belong to, each once, and the other filters still apply. Ids that match
    * no market are reported: `207` with the events found and the missing ids in
    * `error.details`, or `404` when none matched.
+   *
+   * `event_codes` (1-100 case-insensitive codes) looks up events in any lifecycle
+   * state. Markets in every status are eligible for aggregates and filters,
+   * regardless of `include_settled`. Explicit filters such as `statuses` still
+   * apply. Unknown codes appear as uppercase `event_code` entries in `error.details`
+   * with `207` when at least one code exists, or `404` when none exist. Filters and
+   * pagination do not affect which codes are reported as unknown. Use either
+   * `event_codes` or `market_ids` per request.
    *
    * @example
    * ```ts
@@ -860,8 +867,13 @@ export interface PredictionEvent {
   title?: string | null;
 
   /**
-   * Contracts traded over the lifetime of the event's markets in the listing,
-   * summed. Absent when no market has a stored value.
+   * Sum of stored lifetime trade volumes for the event's markets in the listing. A
+   * lookup by `event_codes`, a listing with `include_settled=true`, or a listing
+   * that requests `UPCOMING` or `SETTLED` in `statuses` can include markets of every
+   * status. Other listings count only currently listable markets. Markets that stop
+   * being refreshed contribute while their stats are retained. By default, stats are
+   * eligible for pruning seven days after the last refresh, so the total can
+   * decrease. Absent when no counted market has a stored volume.
    */
   volume?: string | null;
 
@@ -878,7 +890,7 @@ export interface PredictionEvent {
 export type PredictionEventStatus = 'ACTIVE' | 'UPCOMING' | 'SETTLED';
 
 /**
- * Prediction market events with at least one market that can currently be listed.
+ * Prediction market events matching the request.
  */
 export interface PredictionEvents {
   /**
@@ -1323,7 +1335,7 @@ export interface InstrumentGetPredictionCategoriesResponse extends Shared.BaseRe
 
 export interface InstrumentGetPredictionEventsResponse extends Shared.BaseResponse {
   /**
-   * Prediction market events with at least one market that can currently be listed.
+   * Prediction market events matching the request.
    */
   data: PredictionEvents;
 }
@@ -1475,6 +1487,14 @@ export interface InstrumentGetPredictionEventsParams {
   event_at?: InstrumentGetPredictionEventsParams.EventAt;
 
   /**
+   * Comma-separated event codes, 1-100. Matches case-insensitively. Looks up events
+   * in any status. The other filters still apply. Unknown codes are reported in
+   * uppercase with `207`, or `404` when none exist. An empty value returns `400`.
+   * Mutually exclusive with `market_ids`.
+   */
+  event_codes?: Array<string>;
+
+  /**
    * > **Alpha** — this parameter is experimental and may change or be removed at any
    * > time.
    *
@@ -1493,7 +1513,8 @@ export interface InstrumentGetPredictionEventsParams {
   /**
    * Also list settled and expired events, not only events with a listable market.
    * Every market then counts as listable for the other filters, `title`,
-   * `categories`, and the open and close times. Default false.
+   * `categories`, and the open and close times. Default false. With `event_codes`,
+   * every market counts regardless of this setting.
    */
   include_settled?: boolean;
 
@@ -1507,6 +1528,7 @@ export interface InstrumentGetPredictionEventsParams {
    * Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those
    * markets, in any status; the other filters still apply. Ids that match no market
    * are reported: `207`, or `404` when none match. An empty value returns `400`.
+   * Mutually exclusive with `event_codes`.
    */
   market_ids?: Array<string>;
 
@@ -1543,9 +1565,9 @@ export interface InstrumentGetPredictionEventsParams {
   /**
    * Keeps events whose code, series code, or a market's question or title contains
    * every word, matched by prefix and English stem, ignoring case. Searches listable
-   * events, or every event with `include_settled`. A word of four or more letters
-   * that matches nothing is replaced by up to three close spellings. Without
-   * `sort_by`, orders by relevance, closest spellings first.
+   * events by default. A word of four or more letters that matches nothing is
+   * replaced by up to three close spellings. Without `sort_by`, orders by relevance,
+   * closest spellings first.
    */
   search?: string;
 
